@@ -39,10 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fdfbf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0c0d12" },
-  ],
+  themeColor: "#0c0d12",
 };
 
 const personJsonLd = {
@@ -57,9 +54,9 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark">
       <body
-        className={`${inter.variable} ${jetbrains.variable} ${gloria.variable} relative overflow-x-hidden font-sans text-neutral-900 antialiased dark:text-neutral-100`}
+        className={`${inter.variable} ${jetbrains.variable} ${gloria.variable} relative overflow-x-hidden font-sans text-neutral-100 antialiased`}
       >
         <script
           type="application/ld+json"

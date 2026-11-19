@@ -2,7 +2,6 @@ import { nav } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 import { IstClock } from "./ist-clock";
-import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -27,10 +26,7 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5 sm:gap-4">
-          <IstClock />
-          <ThemeToggle />
-        </div>
+        <IstClock />
       </div>
     </header>
   );

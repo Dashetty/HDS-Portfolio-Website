@@ -11,8 +11,8 @@ Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.
 
 - Baseline tagged `v0-static`; legacy files moved to `legacy/`.
 - Scaffold: Next.js 16.4.6 (App Router, Turbopack), React 19.3, TypeScript strict, Tailwind v4.3.3.
-- Deps: `motion` 14.14, `next-themes`, `radix-ui`, `lucide-react`, `clsx`, `tailwind-merge`.
-- `layout.tsx` with `next/font` variables, metadata, Person JSON-LD, `Providers` (next-themes + `MotionConfig reducedMotion="user"`).
+- Deps: `motion` 14.14, `radix-ui`, `lucide-react`, `clsx`, `tailwind-merge`.
+- `layout.tsx` with `next/font` variables, metadata, Person JSON-LD, hard-coded `dark` class, `Providers` (`MotionConfig reducedMotion="user"`).
 - Content modules: `site.ts`, `projects.ts`, `posters.ts`; accent maps in `lib/accents.ts`; motion tokens in `lib/motion.ts`.
 - `globals.css`: Tailwind v4 import, `@custom-variant dark`, notebook tokens, dot grid, halftone, masking tape, handwriting font utility.
 - Header (`site-header`, live `ist-clock`, `theme-toggle`), hero (`notebook-card` with typewriter/scribble/marker sequence, `floating-doodles`, `poster-wall` + Radix `Dialog`), projects (`projects-section`, `project-card`, `project-mockup`), footer.
@@ -28,6 +28,7 @@ Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.
 
 ### Deviations from the plan below
 
+- **Dark only** (requested): no theme switch and no `next-themes`; `<html>` carries `dark` permanently.
 - Nav has 4 links (`home`, `work`, `repos`, `github`); the legacy `craft` link was duplicated/pointless.
 - `notebook-card`, `poster-wall`, and `project-mockup` are single client/server files instead of the finer split listed in §3 — smaller surface, same output.
 - No separate `lib/audio/typing-sound.ts`; the adapter is `hooks/use-typing-sound.ts`.
@@ -52,7 +53,7 @@ Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.
 
 ### Features to preserve (1:1)
 
-1. **Navbar** — floating glass pill, 5 links, live IST clock (`Asia/Kolkata`, 1s tick), sun/moon theme switch with `localStorage`.
+1. **Navbar** — floating glass pill, 4 links, live IST clock (`Asia/Kolkata`, 1s tick). Dark only: no theme switch.
 2. **Hero notebook card** — masking tape, polaroid avatar with halftone overlay + hover tilt, handwritten H1 with highlighter block, SVG scribble underline, role badge, replay + mute buttons.
 3. **Typewriter + typing sound** — types `hardeep shetty` at 70ms/char, then underline draws, then highlight spans stagger in. The pencil-scratch Web Audio synth is **dropped**; sound will come from your chosen audio library (TBD).
 4. **Bio** — 3 mono paragraphs, 8 animated highlighter spans with per-span rotation.
@@ -60,7 +61,7 @@ Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.
 6. **Floating doodles (left, `md+`)** — brain, book + "my repos" badge, chess knight; 3 infinite float loops.
 7. **Poster wall (right, `md+`)** — 4 tilted CSS posters, hover lift, click → modal with image + story.
 8. **Projects section** — 4 cards (Rohit Contracting, GetMeContext, WhatsApp Sidebar Hover, YouTube Grid Fix), each with terminal/browser mockup, tape strip, meta line, stamp, title, subtitle, description, tech pills, footer links.
-9. **Theme system** — `class` dark mode, dot grid variants, color-scheme, 400ms body transition.
+9. **Theme** — dark only, with `color-scheme: dark`, dot grid, halftone and tape in their dark forms.
 
 ### Problems the port must fix
 
@@ -81,7 +82,7 @@ Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.
 | Framework | **Next.js (current stable, App Router) + React 19 + TypeScript strict** | RSC for content, tiny client islands for interactivity, first-class metadata/OG |
 | Styling | **Tailwind CSS v4** (CSS-first `@theme`) | Kills CDN; tokens in one place; v4 `@custom-variant dark` replaces `darkMode: 'class'` |
 | Motion | **Motion** (`motion` package, `import { motion, AnimatePresence } from "motion/react"`) | Replace CSS keyframes + manual class toggles with declarative, interruptible animation |
-| Theme | **next-themes** (`attribute="class"`, `defaultTheme="dark"`) | No FOUC, no hydration mismatch, no hand-rolled localStorage logic |
+| Theme | **Dark only** — `.dark` on `<html>`, `color-scheme: dark` | No toggle, no FOUC, no hydration mismatch, one less provider |
 | Fonts | **next/font/google** → CSS vars | Self-hosted, zero layout shift, no render-blocking `@import` |
 | Icons | **lucide-react** for UI icons; keep the custom hand-drawn social SVGs | House style keeps hand-drawn feel where it matters |
 | Modal/dialog | **Radix Dialog** (or Base UI) + `AnimatePresence` | Focus trap, Escape, scroll lock, `aria-modal` for free |
@@ -149,8 +150,7 @@ portfolio/
 │  │  ├─ site/
 │  │  │  ├─ site-header.tsx        # server shell
 │  │  │  ├─ nav-links.tsx          # server
-│  │  │  ├─ ist-clock.tsx          # "use client"
-│  │  │  └─ theme-toggle.tsx       # "use client" (next-themes + Motion)
+│  │  │  └─ ist-clock.tsx          # "use client"
 │  │  ├─ hero/
 │  │  │  ├─ hero.tsx               # layout grid: doodles | card | posters
 │  │  │  ├─ notebook-card.tsx      # server (static shell)
@@ -253,7 +253,7 @@ Shared tokens in `lib/motion.ts`: durations `{ fast: 0.18, base: 0.35, slow: 0.8
 ```
 
 - Move `.dot-grid`, `.halftone-overlay`, `.masking-tape`, `.scribble*`, `.poster-card:hover` from `styles.css` into either `@utility` or plain classes in `globals.css` (keep custom classes for multi-property effects; use Tailwind for one-offs).
-- **Dark mode**: replace `html.dark`/`body.dot-grid-*` toggling with next-themes `class` on `<html>` + `dark:` variants. Dot grid becomes `bg-[radial-gradient(...)]` on `<body>` with dark variant, not a JS-swapped class.
+- **Dark mode**: the page is dark only. `.dark` is set on `<html>` in `layout.tsx`, `color-scheme: dark` in `globals.css`, and components keep `dark:` variants (always active). The dot grid and halftone/tape effects are in their dark form with no light fallbacks.
 - **Fonts**: `next/font/google` in `fonts.ts`, expose `--font-gloria` etc., no network request at runtime.
 - Verify v4 renames during port: `shadow-xs`/`rounded-xs` semantics differ from v3 CDN defaults; audit every `shadow-*`, `rounded-*`, `ring-*`, `blur-*` class after migration.
 - Colors: consider moving the 8 highlighter colors + 4 project accents into tokens so cards/pills stop hard-coding `amber|purple|sky|emerald` strings twice each.
@@ -301,7 +301,6 @@ The Web Audio graphite synthesizer is **dropped**. Requirements now:
 
 **A11y**
 - Dialog: Radix `Dialog` with title/description, initial focus, restore focus, `Escape`, backdrop click, body scroll lock.
-- Theme switch: real `role="switch"` with `aria-checked`, keyboard operable, visible focus ring (currently removed with `focus:outline-none` and no replacement).
 - Clock: `aria-live="off"`, `title` with full timezone, `dateTime`/text fallback `--:-- IST` before hydration.
 - Typewriter: visible text is decorative duplication of the real name — expose a static `h1` text to AT, mark animated span `aria-hidden`, or keep the full string in an `sr-only` sibling.
 - Icons: `aria-hidden` on decorative SVGs, accessible names on all icon-only buttons.
@@ -323,8 +322,8 @@ The Web Audio graphite synthesizer is **dropped**. Requirements now:
 `git init`, commit current static site as the reference. Keep it on branch `legacy` or tag `v0-static`. Copy source screenshots at 3 breakpoints for visual diffing.
 
 **Phase 1 — Scaffold (1–2 h)**
-`create-next-app` (TS, App Router, Tailwind, ESLint, `src/`, alias `@/*`). Add `motion`, `next-themes`, `lucide-react`, `radix-ui` dialog, Prettier + Tailwind plugin. Wire `fonts.ts`, `ThemeProvider` in `layout.tsx`, `globals.css` tokens, metadata + JSON-LD.
-✅ Check: blank page renders, dark/light toggles with no FOUC, fonts self-hosted.
+`create-next-app` (TS, App Router, Tailwind, ESLint, `src/`, alias `@/*`). Add `motion`, `lucide-react`, `radix-ui` dialog, Prettier + Tailwind plugin. Wire `fonts.ts`, `globals.css` tokens, metadata + JSON-LD.
+✅ Check: blank page renders in dark, fonts self-hosted.
 
 **Phase 2 — Content layer (1 h)**
 Author `content/site.ts`, `projects.ts`, `posters.ts` by transcribing copy from `index.html`. Create `public/` asset directories and wire local paths **now**, using neutral placeholders until you send the real doodles/posters/avatar. Add `accentStyles` map.
@@ -335,7 +334,7 @@ Author `content/site.ts`, `projects.ts`, `posters.ts` by transcribing copy from 
 ✅ Check: SSR HTML contains all copy; visual diff ≤ few px; no client JS except theme/clock.
 
 **Phase 4 — Client islands (2–3 h)**
-`IstClock` (mounted guard, h23), `ThemeToggle` (next-themes + Motion), `FloatingDoodles` (float loops), `PosterWall` + `PosterDialog` (Radix + AnimatePresence), replay/mute audio.
+`IstClock` (mounted guard, h23), `FloatingDoodles` (float loops), `PosterWall` + `PosterDialog` (Radix + AnimatePresence), replay/mute audio.
 ✅ Check: no hydration warnings, modal traps focus, clock ticks, theme persists across reload.
 
 **Phase 5 — Handwriting sequence (2–3 h)**
@@ -347,7 +346,7 @@ Section entrance variants, hover springs, focus rings, contrast fixes, mobile sp
 ✅ Check: Lighthouse ≥ 95 perf/a11y/best-practices/SEO; keyboard-only walkthrough passes.
 
 **Phase 7 — Harden & ship (1–2 h)**
-Playwright smoke tests: page renders name, theme toggle persists, modal opens/closes via click + Escape, no console errors. Deploy to Vercel, set domain, verify OG/Twitter cards and `prefers-reduced-motion` build.
+Playwright smoke tests: page renders name, modal opens/closes via click + Escape, no console errors. Deploy to Vercel, set domain, verify OG/Twitter cards and `prefers-reduced-motion` build.
 ✅ Check: production URL passes smoke suite; legacy branch archived.
 
 **Optional Phase 8 — Expand**

@@ -17,33 +17,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
-  }
-
-  html.dark {
     color-scheme: dark;
   }
 
   body {
-    background-color: var(--color-notebook-light);
-    background-image: radial-gradient(rgba(30, 41, 59, 0.12) 1px, transparent 1px);
-    background-size: 24px 24px;
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
-  }
-
-  .dark body {
     background-color: #0c0d12;
     background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 
   ::selection {
-    background-color: #fde68a;
-    color: #171717;
-  }
-
-  .dark ::selection {
     background-color: rgba(251, 191, 36, 0.3);
     color: #fde68a;
   }
@@ -51,24 +34,12 @@
 
 /* Halftone dot screen used on the polaroid photo */
 .halftone-overlay {
-  background-image: radial-gradient(#000 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-}
-
-.dark .halftone-overlay {
   background-image: radial-gradient(#fff 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
 }
 
 /* Translucent masking tape */
 .masking-tape {
-  background: rgba(254, 243, 199, 0.85);
-  border-top: 1px solid rgba(252, 211, 77, 0.6);
-  border-bottom: 1px solid rgba(252, 211, 77, 0.6);
-  backdrop-filter: blur(2px);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.dark .masking-tape {
   background: rgba(245, 158, 11, 0.28);
   border-top: 1px solid rgba(251, 191, 36, 0.4);
   border-bottom: 1px solid rgba(251, 191, 36, 0.4);
