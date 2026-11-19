@@ -1,0 +1,132 @@
+/* Google Fonts: Gloria Hallelujah (handwriting) & JetBrains Mono / Geist */
+@import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-handwriting: 'Gloria Hallelujah', cursive, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Background Dot Grid */
+.dot-grid-dark {
+  background-color: #0c0d12;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dot-grid-light {
+  background-color: #fdfbf7;
+  background-image: radial-gradient(rgba(30, 41, 59, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Halftone Texture */
+.halftone-overlay {
+  background-image: radial-gradient(#000 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+.dark .halftone-overlay {
+  background-image: radial-gradient(#fff 0.5px, transparent 0.5px);
+}
+
+/* Translucent Masking Tape */
+.masking-tape {
+  background: rgba(254, 243, 199, 0.85);
+  border-top: 1px solid rgba(252, 211, 77, 0.6);
+  border-bottom: 1px solid rgba(252, 211, 77, 0.6);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.dark .masking-tape {
+  background: rgba(245, 158, 11, 0.28);
+  border-top: 1px solid rgba(251, 191, 36, 0.4);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.4);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Floating Doodle Animations */
+@keyframes floatSlow1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+
+@keyframes floatSlow2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(4deg);
+  }
+}
+
+@keyframes floatSlow3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0deg);
+  }
+}
+
+.animate-float-1 {
+  animation: floatSlow1 5.5s ease-in-out infinite;
+}
+
+.animate-float-2 {
+  animation: floatSlow2 6.8s ease-in-out infinite;
+}
+
+.animate-float-3 {
+  animation: floatSlow3 6.0s ease-in-out infinite;
+}
+
+/* Scribble Drawing Effect */
+.scribble-draw {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.8s ease-in-out;
+}
+
+.scribble-hidden {
+  stroke-dashoffset: 260;
+}
+
+/* Typography Classes */
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Poster Card 3D Depth */
+.poster-card {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-6px) scale(1.05) rotate(0deg) !important;
+  z-index: 30 !important;
+}
+
+/* Light / Dark Mode Global Transitions */
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+

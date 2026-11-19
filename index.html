@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardeep Dilip Shetty — Software Engineer & Builder</title>
+  <meta name="description" content="Software engineer obsessed with AI systems, Python, TypeScript, and pixel-perfect craft. Measure twice, cut once, ship always." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            handwriting: ['"Gloria Hallelujah"', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            notebook: {
+              light: '#fdfbf7',
+              dark: '#12131a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dot-grid-dark min-h-screen text-neutral-900 dark:text-neutral-100 antialiased selection:bg-amber-200 selection:text-neutral-900 dark:selection:bg-amber-400/30 dark:selection:text-amber-200 relative overflow-x-hidden">
+
+  <!-- ======================================================== -->
+  <!-- 1. FLOATING NAVIGATION BAR                               -->
+  <!-- ======================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 flex justify-center pointer-events-none select-none pt-4 sm:pt-6">
+    <div class="pointer-events-auto w-[calc(100%-1.25rem)] sm:w-[calc(100%-2rem)] max-w-4xl flex items-center justify-between rounded-full px-4 sm:px-8 py-2.5 sm:py-3 bg-white/70 dark:bg-neutral-900/70 backdrop-blur-xl border border-neutral-200/80 dark:border-neutral-800/80 shadow-[0_8px_30px_rgb(0,0,0,0.06)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.35)] transition-all duration-300">
+      
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-mono font-medium text-neutral-600 dark:text-neutral-400">
+        <a class="text-neutral-950 dark:text-white hover:text-black dark:hover:text-white transition-colors" href="#home">home</a>
+        <a class="hover:text-neutral-950 dark:hover:text-white transition-colors" href="#projects">craft</a>
+        <a class="hover:text-neutral-950 dark:hover:text-white transition-colors" href="#projects">work</a>
+        <a class="hover:text-neutral-950 dark:hover:text-white transition-colors" href="https://github.com/Dashetty?tab=repositories" target="_blank" rel="noopener noreferrer">repos</a>
+        <a class="hover:text-neutral-950 dark:hover:text-white transition-colors hidden sm:inline" href="https://github.com/Dashetty" target="_blank" rel="noopener noreferrer">github</a>
+      </nav>
+
+      <!-- Right Controls: IST Clock + Theme Switcher -->
+      <div class="flex items-center gap-2.5 sm:gap-4">
+        <!-- Live IST Clock (Manipal, India) -->
+        <div class="flex items-center gap-1.5 rounded-full font-mono text-[11px] sm:text-xs text-neutral-600 dark:text-neutral-300 px-2.5 py-1 bg-neutral-100/60 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-700/50" title="Manipal, India · GMT+5:30">
+          <span aria-hidden="true" class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.9)]"></span>
+          <span id="ist-clock">10:45 IST</span>
+        </div>
+
+        <!-- Animated Light/Dark Theme Switcher -->
+        <button id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Switch to light mode" class="group relative inline-flex shrink-0 cursor-pointer items-center rounded-full border transition-all duration-300 ease-out focus:outline-none h-7 w-14 p-0.5 bg-neutral-200 dark:bg-neutral-800/90 border-neutral-300 dark:border-neutral-700 shadow-inner hover:scale-105 active:scale-95">
+          <!-- Background Icons (Sun & Moon) -->
+          <div class="absolute inset-0 flex items-center justify-between px-1.5 pointer-events-none">
+            <!-- Sun Icon -->
+            <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500 transition-opacity duration-300 opacity-25">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <!-- Moon Icon -->
+            <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400 transition-opacity duration-300 opacity-100">
+              <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path>
+            </svg>
+          </div>
+          <!-- Toggle Slider Thumb -->
+          <span id="theme-toggle-thumb" class="relative flex items-center justify-center rounded-full shadow-md transform transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] h-6 w-6 translate-x-7 bg-white dark:bg-neutral-950 text-indigo-400 ring-1 ring-black/5 dark:ring-neutral-700 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- 2. MAIN HERO CONTAINER & STICKER CANVAS                  -->
+  <!-- ======================================================== -->
+  <main id="home" class="relative flex flex-col justify-start items-center pt-24 sm:pt-32 pb-16 px-4 sm:px-6 w-full max-w-7xl mx-auto">
+
+    <!-- WRAPPER FOR CENTRAL CARD & RESPONSIVE FLOATING STICKERS -->
+    <div class="relative w-full flex items-start justify-center min-h-[560px]">
+
+      <!-- FLOATING DOODLES (LEFT SIDE) -->
+      <div class="hidden md:flex flex-col gap-6 absolute left-0 lg:left-4 xl:left-8 top-8 z-20 pointer-events-auto">
+        
+        <!-- Brain Doodle -->
+        <div class="animate-float-1 cursor-grab active:cursor-grabbing hover:scale-110 transition-transform duration-300">
+          <div class="relative w-20 lg:w-24 xl:w-28 drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]">
+            <img src="https://www.garvitsingla.in/doodle-brain.png" alt="Brain Doodle" class="w-full object-contain filter contrast-110" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1559757175-5700dde675bc?w=150&auto=format&fit=crop&q=80';" />
+          </div>
+        </div>
+
+        <!-- Book / Shelf Doodle with Badge -->
+        <div class="animate-float-2 relative cursor-pointer hover:scale-110 transition-transform duration-300">
+          <div class="relative w-20 lg:w-24 xl:w-28 drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]">
+            <img src="https://www.garvitsingla.in/doodle-book.png" alt="Open Book Doodle" class="w-full object-contain filter contrast-110" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=150&auto=format&fit=crop&q=80';" />
+            <!-- Handwritten Pill Badge -->
+            <a href="https://github.com/Dashetty?tab=repositories" target="_blank" rel="noopener noreferrer" class="absolute -bottom-2 -left-2 bg-neutral-900/90 dark:bg-black/90 text-amber-300 border border-neutral-700/80 px-2 py-0.5 rounded-full text-[10px] lg:text-[11px] font-mono shadow-md rotate-[-6deg] hover:text-white transition-colors">
+              ↗ my repos ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Chess Knight Doodle -->
+        <div class="animate-float-3 cursor-grab active:cursor-grabbing hover:scale-110 transition-transform duration-300">
+          <div class="relative w-16 lg:w-20 xl:w-24 drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]">
+            <img src="https://www.garvitsingla.in/doodle-chess.png" alt="Chess Knight Doodle" class="w-full object-contain filter contrast-110" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=150&auto=format&fit=crop&q=80';" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- 3. CENTRAL HERO NOTEBOOK CARD (HARDEEP DILIP SHETTY)     -->
+      <!-- ======================================================== -->
+      <div class="w-full max-w-[560px] relative z-10 mt-2 sm:mt-4 mx-auto">
+        
+        <!-- Translucent Masking Tape Pinned on Top of Notebook Card -->
+        <div class="masking-tape absolute -top-3 left-10 sm:left-14 w-16 sm:w-20 h-6 -rotate-2 z-20 pointer-events-none rounded-xs"></div>
+
+        <!-- Notebook Card Surface -->
+        <div class="relative rounded-2xl border border-neutral-200/90 dark:border-neutral-800/90 bg-[#fdfbf7] dark:bg-[#12131a] p-6 sm:p-8 shadow-[0_12px_40px_rgb(0,0,0,0.06)] dark:shadow-[0_16px_50px_rgb(0,0,0,0.45)] transition-colors duration-300">
+          
+          <!-- TOP SECTION: Polaroid Avatar + Headline + Badges -->
+          <div class="flex items-start gap-4 sm:gap-6">
+            
+            <!-- POLAROID AVATAR COMPONENT -->
+            <div class="relative shrink-0">
+              <!-- Mini Tape on Polaroid -->
+              <div class="masking-tape absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 w-11 h-3 -rotate-2 pointer-events-none"></div>
+
+              <!-- Polaroid Card Box -->
+              <div id="polaroid-card" title="Click to replay writing & sound" class="group relative p-1 bg-white dark:bg-neutral-800 rounded-xs border-[2.5px] border-white shadow-[0_4px_16px_rgba(0,0,0,0.1)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.6)] ring-1 ring-black/10 dark:ring-white/15 cursor-pointer transition-all duration-300 ease-out hover:rotate-0 hover:scale-105 rotate-[2.5deg]">
+                
+                <!-- Photo Container with Halftone Overlay -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 overflow-hidden rounded-xs bg-neutral-200 dark:bg-neutral-900">
+                  <img src="https://avatars.githubusercontent.com/u/132752279?v=4" alt="Hardeep Dilip Shetty" class="w-full h-full object-cover filter contrast-[1.05] saturate-[0.95] brightness-[0.99] transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='https://avatars.githubusercontent.com/u/132752279?v=4';" />
+                  <div class="halftone-overlay absolute inset-0 pointer-events-none opacity-20 mix-blend-multiply dark:mix-blend-screen"></div>
+                </div>
+
+                <!-- Polaroid Bottom Handwritten Caption -->
+                <div class="py-0.5 px-1 text-center bg-white dark:bg-neutral-900 border-t border-neutral-100 dark:border-neutral-800">
+                  <span class="font-handwriting text-[11px] text-neutral-600 dark:text-neutral-300">hardeep</span>
+                </div>
+              </div>
+
+              <!-- Handwritten ✎ sketch Tag -->
+              <div class="absolute -bottom-2 -left-1 text-neutral-400 dark:text-neutral-500 font-handwriting text-[10px] pointer-events-none rotate-[-4deg]">
+                ✎ engineer
+              </div>
+            </div>
+
+            <!-- HEADLINE & AUDIO / REPLAY CONTROLS -->
+            <div class="flex-1 min-w-0 pt-0.5">
+              
+              <!-- Handwritten H1 Headline -->
+              <div class="relative">
+                <h1 class="font-handwriting text-xl sm:text-2xl md:text-3xl font-normal tracking-wide leading-tight">
+                  <span class="text-neutral-800 dark:text-neutral-200">hey i am </span>
+                  <span class="relative inline-block text-blue-600 dark:text-sky-400 font-normal isolate">
+                    <!-- Yellow Highlighter Background -->
+                    <span class="absolute inset-x-[-4px] top-1 bottom-0.5 z-0 bg-amber-200/80 dark:bg-amber-400/40 rounded-xs -rotate-1 pointer-events-none"></span>
+                    <span id="headline-name" class="relative z-10">hardeep shetty</span>
+                  </span>
+                </h1>
+
+                <!-- Hand-Drawn Curve Underline SVG -->
+                <svg id="scribble-underline" class="scribble-draw w-full max-w-[220px] h-2 sm:h-2.5 mt-0.5 text-neutral-700 dark:text-neutral-300 transition-all duration-700 opacity-90" viewBox="0 0 240 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 7C50 2 120 3 238 6C170 9 60 8 12 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </div>
+
+              <!-- Role Badge & Audio Replay Controls -->
+              <div class="flex items-center gap-2 mt-2">
+                <!-- Builder Badge -->
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60" title="Manipal, India">
+                  <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  builder · manipal
+                </span>
+
+                <!-- Replay Handwriting Button -->
+                <button id="replay-handwriting" type="button" aria-label="Replay handwriting and pencil sound" title="Replay handwriting & sound" class="p-1 rounded text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition-colors cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                </button>
+
+                <!-- Mute / Unmute Button -->
+                <button id="mute-audio" type="button" aria-label="Mute pencil sound" title="Toggle pencil audio" class="p-1 rounded text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition-colors cursor-pointer hover:bg-neutral-100 dark:hover:bg-neutral-800">
+                  <svg id="mute-icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- MIDDLE SECTION: Bio Text with Organic Highlighter Spans -->
+          <div class="mt-5 space-y-2 text-[12px] sm:text-[13px] text-neutral-700 dark:text-neutral-300 font-mono leading-relaxed">
+            
+            <p>
+              Software engineer obsessed with 
+              <!-- Amber Highlight: AI systems -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-amber-200 dark:bg-amber-400/35" data-rotation="-0.6deg" style="transform: rotate(-0.6deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">AI systems</span>
+              </span>, 
+              <!-- Sky Highlight: Python -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-sky-200 dark:bg-sky-400/35" data-rotation="0.5deg" style="transform: rotate(0.5deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">Python</span>
+              </span>, 
+              <!-- Orange Highlight: TypeScript -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-orange-200 dark:bg-orange-400/35" data-rotation="-0.4deg" style="transform: rotate(-0.4deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">TypeScript</span>
+              </span>, and 
+              <!-- Emerald Highlight: pixel-perfect craft -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-emerald-200 dark:bg-emerald-400/35" data-rotation="0.6deg" style="transform: rotate(0.6deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">pixel-perfect craft</span>
+              </span>.
+            </p>
+
+            <p>
+              Studying resilient computing from 
+              <!-- Sky Highlight: distributed systems -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-sky-200 dark:bg-sky-400/35" data-rotation="-0.5deg" style="transform: rotate(-0.5deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">distributed systems</span>
+              </span> to 
+              <!-- Emerald Highlight: scalable architecture -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-emerald-200 dark:bg-emerald-400/35" data-rotation="0.4deg" style="transform: rotate(0.4deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">scalable architecture</span>
+              </span>.
+            </p>
+
+            <p>
+              Measure twice, cut once, and committed to 
+              <!-- Amber Highlight: shipping in public -->
+              <span class="group/hl relative inline-block mx-0.5 isolate">
+                <span class="marker-highlight-span absolute inset-x-[-3px] top-[1px] bottom-[1px] z-0 rounded-xs pointer-events-none origin-left transition-transform duration-500 ease-out bg-amber-200 dark:bg-amber-400/35" data-rotation="-0.5deg" style="transform: rotate(-0.5deg) scaleX(1);"></span>
+                <span class="relative z-10 font-semibold text-neutral-900 dark:text-neutral-100">shipping always</span>
+              </span>.
+            </p>
+
+          </div>
+
+          <!-- BOTTOM SECTION: Social CTAs with Natural Tilt & Hand-Drawn Icons -->
+          <div class="mt-6 pt-4 border-t border-neutral-200/60 dark:border-neutral-800/60 flex items-center gap-2 sm:gap-2.5 flex-wrap">
+            <span class="font-handwriting text-xs text-neutral-400 dark:text-neutral-500 mr-1 select-none rotate-[-2deg]">
+              ✎ socials ➔
+            </span>
+
+            <!-- GitHub Pill (Hardeep) -->
+            <a href="https://github.com/Dashetty" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xs text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-800 dark:hover:border-neutral-300 hover:scale-105 transition-all duration-300 shadow-xs rotate-[-1.5deg] hover:rotate-0 cursor-pointer" aria-label="GitHub Profile">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current stroke-[1.8] stroke-linecap-round stroke-linejoin-round">
+                <path d="M9 19c-4.5 1.5-4.5-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 4.1 5.4 4.4 5.4 4.4a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.8c0 4.6 2.7 5.7 5.5 6-.4.4-.6 1.1-.6 2.1V21"></path>
+                <path d="M15 19.5c.5.8 1.2 1.2 2 1" stroke-dasharray="1 2"></path>
+              </svg>
+              <span class="font-handwriting text-xs text-neutral-800 dark:text-neutral-200">github</span>
+            </a>
+
+            <!-- LinkedIn Pill -->
+            <a href="https://linkedin.com/in/hardeep-shetty" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xs text-neutral-700 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-sky-400 hover:border-blue-400 dark:hover:border-sky-500 hover:scale-105 transition-all duration-300 shadow-xs rotate-[1.2deg] hover:rotate-0 cursor-pointer" aria-label="LinkedIn Profile">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current stroke-[1.8] stroke-linecap-round stroke-linejoin-round">
+                <path d="M3.5 6.5C3.3 4.8 4.6 3.5 6.5 3.3c3.6-.3 7.8-.2 11.2.2 1.8.2 3.1 1.6 3.1 3.4.1 3.7.2 7.7-.2 11.4-.2 1.8-1.5 3.1-3.3 3.2-3.8.3-7.8.2-11.6-.1-1.7-.1-3-1.5-3.1-3.2-.2-3.8-.2-7.9.9-11.7z"></path>
+                <circle cx="8" cy="8.5" r="1" fill="currentColor"></circle>
+                <path d="M8 12v5.5"></path>
+                <path d="M12 17.5v-5.5m0 2c.4-1.5 1.3-2 2.5-2 1.7 0 2.5 1 2.5 3v4.5"></path>
+              </svg>
+              <span class="font-handwriting text-xs text-neutral-800 dark:text-neutral-200">linkedin</span>
+            </a>
+
+            <!-- Portfolio Repo Pill -->
+            <a href="https://github.com/Dashetty/Hardeep-Shetty-Portfolio" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xs text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white hover:border-neutral-800 dark:hover:border-neutral-300 hover:scale-105 transition-all duration-300 shadow-xs rotate-[-1deg] hover:rotate-0 cursor-pointer" aria-label="Portfolio Source">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current stroke-[1.8] stroke-linecap-round stroke-linejoin-round">
+                <path d="M4.5 4.5l14.8 15m.2-15L4.7 19.5"></path>
+                <path d="M6 4l12.5 13M18.5 4.5L7.5 18" stroke-dasharray="2 3" opacity="0.5"></path>
+              </svg>
+              <span class="font-handwriting text-xs text-neutral-800 dark:text-neutral-200">source</span>
+            </a>
+
+            <!-- Contact Pill -->
+            <a href="https://github.com/Dashetty" target="_blank" rel="noopener noreferrer" class="group relative inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white/60 dark:bg-neutral-900/60 backdrop-blur-xs text-neutral-700 dark:text-neutral-300 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-500 hover:scale-105 transition-all duration-300 shadow-xs rotate-[2deg] hover:rotate-0 cursor-pointer" aria-label="Contact Hardeep">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-none stroke-current stroke-[1.8] stroke-linecap-round stroke-linejoin-round">
+                <path d="M3.5 6.5C3.4 5.3 4.4 4.5 5.5 4.4c4.3-.3 8.8-.2 13 .1 1.2.1 2.1 1 2.2 2.2.2 3.6.2 7.2-.1 10.8-.1 1.2-1.1 2.1-2.3 2.1-4.2.2-8.6.2-12.8-.2-1.1-.1-2-1-2.1-2.2-.3-3.6-.3-7.2.1-10.7z"></path>
+                <path d="M4 6l7.4 6.2c.4.3.9.3 1.3 0L20 6"></path>
+                <path d="M4 18l5.5-5M20 18l-5.5-5" stroke-dasharray="1.5 2.5" opacity="0.6"></path>
+              </svg>
+              <span class="font-handwriting text-xs text-neutral-800 dark:text-neutral-200">contact</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- MOTIVATIONAL GALLERY WALL (RIGHT SIDE - HARDEEP'S VALUES) -->
+      <div class="hidden md:flex flex-col gap-4 lg:gap-5 absolute right-0 lg:right-4 xl:right-8 top-4 z-20 pointer-events-auto w-32 lg:w-40 xl:w-44">
+        
+        <!-- Poster 1: Measure Twice, Cut Once, Ship Always -->
+        <div class="poster-card poster-trigger relative p-1.5 bg-[#fdfbf7] dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-sm shadow-xl cursor-pointer rotate-[3deg]" data-poster="extra-mile">
+          <!-- Masking Tape -->
+          <div class="masking-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 lg:w-14 h-4 rotate-[-2deg] z-10"></div>
+          <div class="overflow-hidden rounded-xs aspect-[3/4] bg-neutral-900 flex flex-col justify-between p-3 border border-neutral-700/60 text-left">
+            <span class="font-mono text-[9px] text-amber-400 font-bold uppercase tracking-wider">Motto</span>
+            <p class="font-handwriting text-xs text-white leading-snug">"Measure twice, cut once, ship always."</p>
+            <span class="font-mono text-[8px] text-neutral-400">Engineering Ethos</span>
+          </div>
+        </div>
+
+        <!-- Poster 2: Pixel-Perfect Obsession (PPO) -->
+        <div class="poster-card poster-trigger relative p-1.5 bg-[#fdfbf7] dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-sm shadow-xl cursor-pointer rotate-[-2deg]" data-poster="do-it-badly">
+          <!-- Masking Tape -->
+          <div class="masking-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 lg:w-14 h-4 rotate-[1.5deg] z-10"></div>
+          <div class="overflow-hidden rounded-xs aspect-[3/4] bg-neutral-900 flex flex-col justify-between p-3 border border-neutral-700/60 text-left">
+            <span class="font-mono text-[9px] text-sky-400 font-bold uppercase tracking-wider">Standard</span>
+            <p class="font-mono text-[11px] text-neutral-100 font-semibold leading-tight">"If it's off by 2px, I'd notice it."</p>
+            <span class="font-mono text-[8px] text-neutral-400">PPO Craft</span>
+          </div>
+        </div>
+
+        <!-- Poster 3: Public by Default -->
+        <div class="poster-card poster-trigger relative p-1.5 bg-[#fdfbf7] dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-sm shadow-xl cursor-pointer rotate-[4deg]" data-poster="andes-flight">
+          <!-- Masking Tape -->
+          <div class="masking-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 lg:w-14 h-4 rotate-[-3deg] z-10"></div>
+          <div class="overflow-hidden rounded-xs aspect-[4/3] bg-neutral-900 flex flex-col justify-between p-2.5 border border-neutral-700/60 text-left">
+            <span class="font-mono text-[9px] text-emerald-400 font-bold uppercase tracking-wider">Process</span>
+            <p class="font-handwriting text-xs text-white">Public by default & shipping</p>
+            <span class="font-mono text-[8px] text-neutral-400">240+ commits</span>
+          </div>
+        </div>
+
+        <!-- Poster 4: "I Have to Finish This" -->
+        <div class="poster-card poster-trigger relative p-1.5 bg-[#fdfbf7] dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-800 rounded-sm shadow-xl cursor-pointer rotate-[-1.5deg]" data-poster="dream-true">
+          <!-- Masking Tape -->
+          <div class="masking-tape absolute -top-2.5 left-1/2 -translate-x-1/2 w-12 lg:w-14 h-4 rotate-[2deg] z-10"></div>
+          <div class="overflow-hidden rounded-xs aspect-[3/4] bg-neutral-900 flex flex-col justify-between p-3 border border-neutral-700/60 text-left">
+            <span class="font-mono text-[9px] text-rose-400 font-bold uppercase tracking-wider">Drive</span>
+            <p class="font-serif text-[11px] text-neutral-200 leading-snug">"Can't sit straight without seeing a task through."</p>
+            <span class="font-mono text-[8px] text-neutral-400">Ownership</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- 4. "THINGS I'VE BUILT & SHIPPED" SECTION                 -->
+  <!-- ======================================================== -->
+  <section id="projects" aria-label="Highlighted Products and Systems" class="relative mx-auto mt-6 mb-24 w-full max-w-4xl px-4 sm:px-6 scroll-mt-24">
+    
+    <!-- Section Title & Handwritten Scribble -->
+    <div class="mb-8 flex items-baseline justify-between border-b border-neutral-200/60 dark:border-neutral-800/60 pb-3">
+      <div>
+        <h2 class="font-handwriting text-2xl sm:text-3xl text-neutral-800 dark:text-neutral-100 flex items-center gap-2">
+          things i’ve built &amp; shipped
+          <span class="text-xs font-mono font-normal text-neutral-400 dark:text-neutral-500">({4 featured})</span>
+        </h2>
+        <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+          Client products, AI query engines, and focused power-user tools.
+        </p>
+      </div>
+
+      <a href="https://github.com/Dashetty?tab=repositories" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 font-mono text-xs text-neutral-500 dark:text-neutral-400 hover:text-amber-600 dark:hover:text-amber-400 transition-colors">
+        <span>view all 26 repos</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+      </a>
+    </div>
+
+    <!-- 2-COLUMN PROJECT GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- PROJECT CARD 1: Rohit Contracting LLC -->
+      <article class="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e1d0] bg-[#faf7ee]/95 p-4 sm:p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] dark:border-neutral-800/90 dark:bg-[#12131a]/95 dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+        <!-- Masking Tape Strip (Top Right) -->
+        <div aria-hidden="true" class="pointer-events-none absolute right-4 top-0 h-4 w-16 -rotate-3 z-20 border-y border-amber-300/60 bg-amber-200/80 dark:border-amber-400/30 dark:bg-amber-300/25"></div>
+
+        <div>
+          <!-- Terminal Window Header & Media Mockup -->
+          <div class="relative mb-4 overflow-hidden rounded-xl border border-neutral-300/80 dark:border-neutral-700/80 bg-neutral-950 shadow-sm">
+            <!-- Window Bar -->
+            <div class="flex items-center justify-between px-3 py-2 bg-neutral-900/95 border-b border-neutral-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-[10px] text-neutral-400 truncate max-w-[160px]">
+                  rohitcontracting.com
+                </span>
+              </div>
+              <span class="font-mono text-[9px] text-neutral-500 uppercase">Dubai, UAE</span>
+            </div>
+            <!-- Mockup Content Area -->
+            <div class="relative aspect-video w-full overflow-hidden bg-neutral-950 flex flex-col justify-between p-4 group-hover:scale-[1.01] transition-transform duration-300">
+              <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
+                <span class="font-serif text-amber-200/90 text-xs tracking-wider">ROHIT CONTRACTING LLC</span>
+                <span class="font-mono text-[9px] text-neutral-400">LUXURY VILLAS</span>
+              </div>
+              <div class="my-auto text-center space-y-1">
+                <h4 class="font-serif text-sm sm:text-base text-neutral-100 font-medium tracking-wide">Turnkey Architectural Contracting</h4>
+                <p class="font-mono text-[10px] text-amber-400/80">High-end bespoke villas & commercial design</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-[9px] text-neutral-500 pt-2 border-t border-neutral-900">
+                <span>Next.js · TypeScript</span>
+                <span class="text-emerald-400">● Live Production</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta Line & Stamp -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+              № 001 · client product · architecture
+            </span>
+            <span class="inline-block px-2 py-0.5 rounded-[3px] border border-amber-400/80 dark:border-amber-500/60 bg-amber-50/80 dark:bg-amber-950/40 font-mono text-[9px] font-bold tracking-wider text-amber-800 dark:text-amber-300 rotate-[-1.5deg] shadow-2xs">
+              [PRODUCTION]
+            </span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <h3 class="font-semibold text-lg sm:text-xl text-neutral-900 dark:text-neutral-100 tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+            Rohit Contracting LLC 🏛️
+          </h3>
+          <p class="mt-0.5 font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+            Production website for Dubai luxury villa construction firm
+          </p>
+          <p class="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300">
+            Engineered a production web platform for a turnkey contracting firm in Dubai specializing in luxury private villas and turnkey civil contracting. Designed with pixel-perfect responsive ergonomics, fast modern layout, and high-impact visual storytelling.
+          </p>
+
+          <!-- Tech Stack Pills -->
+          <div class="mt-3.5 flex flex-wrap gap-1.5">
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              TypeScript
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Next.js
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Tailwind CSS
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Production Client
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer Links Bar -->
+        <div class="mt-5 flex items-center justify-between border-t border-neutral-200/70 dark:border-neutral-800/80 pt-3.5">
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/Dashetty/RohitContractingLLC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-amber-600 hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <span>launch details</span>
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+            </a>
+          </div>
+          <a href="https://github.com/Dashetty/RohitContractingLLC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>github</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- PROJECT CARD 2: GetMeContext -->
+      <article class="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e1d0] bg-[#faf7ee]/95 p-4 sm:p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] dark:border-neutral-800/90 dark:bg-[#12131a]/95 dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+        <!-- Masking Tape Strip (Purple) -->
+        <div aria-hidden="true" class="pointer-events-none absolute right-4 top-0 h-4 w-16 -rotate-3 z-20 border-y border-purple-300/60 bg-purple-200/80 dark:border-purple-400/30 dark:bg-purple-300/25"></div>
+
+        <div>
+          <!-- Terminal Window Header & Mockup -->
+          <div class="relative mb-4 overflow-hidden rounded-xl border border-neutral-300/80 dark:border-neutral-700/80 bg-neutral-950 shadow-sm">
+            <div class="flex items-center justify-between px-3 py-2 bg-neutral-900/95 border-b border-neutral-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-[10px] text-neutral-400 truncate max-w-[160px]">
+                  getmecontext.ai
+                </span>
+              </div>
+              <span class="font-mono text-[9px] text-purple-400">RAG Engine</span>
+            </div>
+            <!-- Mockup Content Area -->
+            <div class="relative aspect-video w-full overflow-hidden bg-neutral-950 flex flex-col justify-between p-4 group-hover:scale-[1.01] transition-transform duration-300">
+              <div class="flex items-center justify-between border-b border-neutral-800 pb-2">
+                <span class="font-mono text-purple-300 text-xs">QUERY: "Analyze risk clauses in document"</span>
+                <span class="font-mono text-[9px] text-emerald-400">ChromaDB Vector: 0.94</span>
+              </div>
+              <div class="p-2.5 rounded bg-neutral-900/90 border border-neutral-800 my-auto text-left font-mono text-[10px] text-neutral-300 leading-snug">
+                <span class="text-sky-400 font-semibold">[Cited Source p. 14]:</span> "Liability cap limited to aggregate fees paid in preceding 12 months..."
+              </div>
+              <div class="flex items-center justify-between font-mono text-[9px] text-neutral-500 pt-2 border-t border-neutral-900">
+                <span>LangChain · Gemini API</span>
+                <span class="text-purple-400">Grounded Citation</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta Line & Stamp -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+              № 002 · ai systems · rag retrieval
+            </span>
+            <span class="inline-block px-2 py-0.5 rounded-[3px] border border-purple-400/80 dark:border-purple-500/60 bg-purple-50/80 dark:bg-purple-950/40 font-mono text-[9px] font-bold tracking-wider text-purple-800 dark:text-purple-300 rotate-[1.5deg] shadow-2xs">
+              [OPEN SOURCE]
+            </span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <h3 class="font-semibold text-lg sm:text-xl text-neutral-900 dark:text-neutral-100 tracking-tight group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+            GetMeContext 🧠
+          </h3>
+          <p class="mt-0.5 font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+            RAG-powered PDF question answering with grounded citations
+          </p>
+          <p class="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300">
+            Engineered an intelligent multi-document Question-Answering engine leveraging Retrieval-Augmented Generation (RAG). Extracts embeddings using ChromaDB vector store and retrieves relevant context through LangChain and Google Gemini with verifiable source chunks.
+          </p>
+
+          <!-- Tech Stack Pills -->
+          <div class="mt-3.5 flex flex-wrap gap-1.5">
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Python
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              LangChain
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Gemini API
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              ChromaDB
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Streamlit
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer Links Bar -->
+        <div class="mt-5 flex items-center justify-between border-t border-neutral-200/70 dark:border-neutral-800/80 pt-3.5">
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/Dashetty/GetMeContext" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-purple-600 hover:text-purple-800 dark:text-purple-400 dark:hover:text-purple-300 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              <span>demo repository</span>
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+            </a>
+          </div>
+          <a href="https://github.com/Dashetty/GetMeContext" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>github</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- PROJECT CARD 3: WhatsApp Sidebar Hover Extension -->
+      <article class="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e1d0] bg-[#faf7ee]/95 p-4 sm:p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] dark:border-neutral-800/90 dark:bg-[#12131a]/95 dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+        <!-- Masking Tape Strip (Sky Blue) -->
+        <div aria-hidden="true" class="pointer-events-none absolute right-4 top-0 h-4 w-16 -rotate-3 z-20 border-y border-sky-300/60 bg-sky-200/80 dark:border-sky-400/30 dark:bg-sky-300/25"></div>
+
+        <div>
+          <!-- Terminal Window Header & Mockup -->
+          <div class="relative mb-4 overflow-hidden rounded-xl border border-neutral-300/80 dark:border-neutral-700/80 bg-neutral-950 shadow-sm">
+            <div class="flex items-center justify-between px-3 py-2 bg-neutral-900/95 border-b border-neutral-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-[10px] text-neutral-400 truncate max-w-[160px]">
+                  chrome://extensions/whatsapp-focus
+                </span>
+              </div>
+              <span class="font-mono text-[9px] text-emerald-400">Zero Distraction</span>
+            </div>
+            <!-- Mockup Content Area -->
+            <div class="relative aspect-video w-full overflow-hidden bg-neutral-950 flex p-3 gap-2 group-hover:scale-[1.01] transition-transform duration-300">
+              <!-- Collapsed Sidebar -->
+              <div class="w-12 h-full rounded bg-neutral-900 border border-neutral-800 flex flex-col items-center py-2 gap-2 opacity-50">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/30"></span>
+                <span class="w-5 h-5 rounded-full bg-neutral-800"></span>
+                <span class="w-5 h-5 rounded-full bg-neutral-800"></span>
+              </div>
+              <!-- Main Chat Active View -->
+              <div class="flex-1 h-full rounded bg-[#0b141a] border border-neutral-800 p-2.5 flex flex-col justify-between">
+                <div class="flex items-center gap-2 border-b border-neutral-800 pb-1.5">
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                  <span class="font-mono text-[10px] text-neutral-300 font-semibold">Active Conversation [Clean View]</span>
+                </div>
+                <div class="self-end bg-[#005c4b] text-neutral-100 text-[10px] font-mono p-1.5 rounded-md max-w-[80%]">
+                  Sidebar auto-hidden until mouse hover 🚀
+                </div>
+                <span class="font-mono text-[8px] text-neutral-500">100% Focused Screen Real Estate</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta Line & Stamp -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+              № 003 · browser extension · focus tool
+            </span>
+            <span class="inline-block px-2 py-0.5 rounded-[3px] border border-sky-400/80 dark:border-sky-500/60 bg-sky-50/80 dark:bg-sky-950/40 font-mono text-[9px] font-bold tracking-wider text-sky-800 dark:text-sky-300 rotate-[-1.5deg] shadow-2xs">
+              [EXTENSION]
+            </span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <h3 class="font-semibold text-lg sm:text-xl text-neutral-900 dark:text-neutral-100 tracking-tight group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+            WhatsApp Sidebar Hover 💬
+          </h3>
+          <p class="mt-0.5 font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+            Distraction-free minimalist UI extension for WhatsApp Web
+          </p>
+          <p class="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300">
+            Built an unobtrusive productivity extension that hides the crowded WhatsApp chat list when not in use. Smoothly slides the panel in only when the cursor hovers the left screen boundary, preserving focus and privacy during desktop work.
+          </p>
+
+          <!-- Tech Stack Pills -->
+          <div class="mt-3.5 flex flex-wrap gap-1.5">
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              JavaScript
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              CSS3 Hardware Acceleration
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              Chrome Extension API
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer Links Bar -->
+        <div class="mt-5 flex items-center justify-between border-t border-neutral-200/70 dark:border-neutral-800/80 pt-3.5">
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/Dashetty/WhatsApp-Sidebar-hover" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-sky-600 hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              <span>view project</span>
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+            </a>
+          </div>
+          <a href="https://github.com/Dashetty/WhatsApp-Sidebar-hover" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>github</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- PROJECT CARD 4: YouTube Multi-Column Grid Fix -->
+      <article class="group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border border-[#e7e1d0] bg-[#faf7ee]/95 p-4 sm:p-5 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] dark:border-neutral-800/90 dark:bg-[#12131a]/95 dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
+        <!-- Masking Tape Strip (Emerald) -->
+        <div aria-hidden="true" class="pointer-events-none absolute right-4 top-0 h-4 w-16 -rotate-3 z-20 border-y border-emerald-300/60 bg-emerald-200/80 dark:border-emerald-400/30 dark:bg-emerald-300/25"></div>
+
+        <div>
+          <!-- Terminal Window Header & Mockup -->
+          <div class="relative mb-4 overflow-hidden rounded-xl border border-neutral-300/80 dark:border-neutral-700/80 bg-neutral-950 shadow-sm">
+            <div class="flex items-center justify-between px-3 py-2 bg-neutral-900/95 border-b border-neutral-800">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 font-mono text-[10px] text-neutral-400 truncate max-w-[160px]">
+                  youtube.com/feed [dense-grid]
+                </span>
+              </div>
+              <span class="font-mono text-[9px] text-rose-400">Shorts Blocked</span>
+            </div>
+            <!-- Mockup Content Area -->
+            <div class="relative aspect-video w-full overflow-hidden bg-neutral-950 p-2.5 grid grid-cols-4 gap-1.5 group-hover:scale-[1.01] transition-transform duration-300">
+              <div class="rounded bg-neutral-900 border border-neutral-800 flex flex-col justify-end p-1">
+                <span class="h-1.5 w-3/4 bg-neutral-700 rounded-xs mb-1"></span>
+                <span class="h-1 w-1/2 bg-neutral-800 rounded-xs"></span>
+              </div>
+              <div class="rounded bg-neutral-900 border border-neutral-800 flex flex-col justify-end p-1">
+                <span class="h-1.5 w-3/4 bg-neutral-700 rounded-xs mb-1"></span>
+                <span class="h-1 w-1/2 bg-neutral-800 rounded-xs"></span>
+              </div>
+              <div class="rounded bg-neutral-900 border border-neutral-800 flex flex-col justify-end p-1">
+                <span class="h-1.5 w-3/4 bg-neutral-700 rounded-xs mb-1"></span>
+                <span class="h-1 w-1/2 bg-neutral-800 rounded-xs"></span>
+              </div>
+              <div class="rounded bg-neutral-900 border border-neutral-800 flex flex-col justify-end p-1">
+                <span class="h-1.5 w-3/4 bg-neutral-700 rounded-xs mb-1"></span>
+                <span class="h-1 w-1/2 bg-neutral-800 rounded-xs"></span>
+              </div>
+              <div class="col-span-4 rounded bg-emerald-950/40 border border-emerald-800/60 p-1 flex items-center justify-between font-mono text-[9px] text-emerald-300">
+                <span>✓ 6-Column Widescreen</span>
+                <span>🚫 Zero Shorts Shelves</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Meta Line & Stamp -->
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+              № 004 · browser extension · feed ergonomics
+            </span>
+            <span class="inline-block px-2 py-0.5 rounded-[3px] border border-emerald-400/80 dark:border-emerald-500/60 bg-emerald-50/80 dark:bg-emerald-950/40 font-mono text-[9px] font-bold tracking-wider text-emerald-800 dark:text-emerald-300 rotate-[1.5deg] shadow-2xs">
+              [EXTENSION]
+            </span>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <h3 class="font-semibold text-lg sm:text-xl text-neutral-900 dark:text-neutral-100 tracking-tight group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            YouTube Multi-Column Grid Fix 📺
+          </h3>
+          <p class="mt-0.5 font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
+            Anti-Shorts, widescreen multi-column grid optimizer
+          </p>
+          <p class="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-neutral-600 dark:text-neutral-300">
+            Custom script and extension that reconstructs the YouTube desktop feed into an expansive 6-column grid. Automatically purges algorithmic Shorts shelves, suppresses intrusive banners, and corrects channel page search layout defects.
+          </p>
+
+          <!-- Tech Stack Pills -->
+          <div class="mt-3.5 flex flex-wrap gap-1.5">
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              JavaScript
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              CSS Grid
+            </span>
+            <span class="rounded-md border border-neutral-300/70 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:text-neutral-400">
+              UserScripts
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer Links Bar -->
+        <div class="mt-5 flex items-center justify-between border-t border-neutral-200/70 dark:border-neutral-800/80 pt-3.5">
+          <div class="flex items-center gap-2">
+            <a href="https://github.com/Dashetty/YouTube-Layout-Fix---Optimized-for-Multi-Column-Grid-No-Shorts" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-emerald-600 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>extension source</span>
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"></path></svg>
+            </a>
+          </div>
+          <a href="https://github.com/Dashetty/YouTube-Layout-Fix---Optimized-for-Multi-Column-Grid-No-Shorts" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <span>github</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 5. POSTER STORY INSPECTION MODAL                         -->
+  <!-- ======================================================== -->
+  <div id="poster-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="relative max-w-md w-full bg-[#fdfbf7] dark:bg-[#12131a] border border-neutral-300 dark:border-neutral-800 rounded-xl p-5 shadow-2xl">
+      <button id="modal-close" class="absolute top-3 right-3 text-neutral-500 hover:text-neutral-900 dark:hover:text-white p-1 rounded font-mono text-sm">
+        ✕
+      </button>
+      <div class="rounded-lg overflow-hidden border border-neutral-300 dark:border-neutral-800 mb-4 bg-neutral-900">
+        <img id="modal-img" src="" alt="Poster Preview" class="w-full max-h-72 object-contain" />
+      </div>
+      <h3 id="modal-title" class="font-handwriting text-lg text-neutral-900 dark:text-neutral-100"></h3>
+      <p id="modal-story" class="font-mono text-xs text-neutral-600 dark:text-neutral-400 mt-2 leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
