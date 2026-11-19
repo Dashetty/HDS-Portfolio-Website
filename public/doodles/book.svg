@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" role="img" aria-label="Open book doodle">
+  <path d="M18 46c21-8 42-8 62 0 20-8 41-8 62 0v72c-21-8-42-8-62 0-20-8-41-8-62 0z" fill="#fdf2d0" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M80 46v72" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M34 68c12-3 24-3 34 1M34 84c12-3 24-3 34 1M34 100c12-3 24-3 34 1M92 69c10-4 22-4 34-1M92 85c10-4 22-4 34-1M92 101c10-4 22-4 34-1" fill="none" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+</svg>

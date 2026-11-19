@@ -1,7 +1,39 @@
 # Portfolio Migration Plan — Static HTML → Next.js + Motion
 
-Status: proposal, no code changed yet.
-Source: `index.html` (793 lines), `styles.css` (132), `app.js` (311), `README.md`.
+Status: **Phases 0–5 implemented and visually verified; audio library and real assets still pending.**
+Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.js` (311), `README.md`.
+
+---
+
+## 0. Progress (as built)
+
+### Done
+
+- Baseline tagged `v0-static`; legacy files moved to `legacy/`.
+- Scaffold: Next.js 16.4.6 (App Router, Turbopack), React 19.3, TypeScript strict, Tailwind v4.3.3.
+- Deps: `motion` 14.14, `next-themes`, `radix-ui`, `lucide-react`, `clsx`, `tailwind-merge`.
+- `layout.tsx` with `next/font` variables, metadata, Person JSON-LD, `Providers` (next-themes + `MotionConfig reducedMotion="user"`).
+- Content modules: `site.ts`, `projects.ts`, `posters.ts`; accent maps in `lib/accents.ts`; motion tokens in `lib/motion.ts`.
+- `globals.css`: Tailwind v4 import, `@custom-variant dark`, notebook tokens, dot grid, halftone, masking tape, handwriting font utility.
+- Header (`site-header`, live `ist-clock`, `theme-toggle`), hero (`notebook-card` with typewriter/scribble/marker sequence, `floating-doodles`, `poster-wall` + Radix `Dialog`), projects (`projects-section`, `project-card`, `project-mockup`), footer.
+- `useTypewriter` (count + `onChar`/`onComplete`/`replay`), `useTypingSound` (mute persistence, no-op `play`), `useMounted`.
+- Local placeholders: `public/avatar.svg`, `public/favicon.svg`, `public/doodles/{brain,book,knight}.svg`.
+- Verified in Chromium at 390 / 768 / 1133 / 1440 in dark + light, poster dialog open/close and Escape, no console errors. `tsc`, `eslint`, `next build` clean.
+
+### Still open
+
+- **Audio**: name/library + files. Replace the `play` body in `src/hooks/use-typing-sound.ts`.
+- **Assets**: real avatar + doodles (drop-in replacement at the same paths).
+- Optional: generated OG image, `sitemap.ts`, `robots.ts` (Phase 6).
+- Optional: Prettier + `prettier-plugin-tailwindcss`, Playwright smoke tests (Phase 7).
+
+### Deviations from the plan below
+
+- Nav has 4 links (`home`, `work`, `repos`, `github`); the legacy `craft` link was duplicated/pointless.
+- `notebook-card`, `poster-wall`, and `project-mockup` are single client/server files instead of the finer split listed in §3 — smaller surface, same output.
+- No separate `lib/audio/typing-sound.ts`; the adapter is `hooks/use-typing-sound.ts`.
+- Hero keeps the legacy `min-h-[560px]` and lets the poster column overlap the section boundary, matching the original layout.
+
 
 ---
 
