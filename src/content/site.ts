@@ -13,7 +13,7 @@ export const site = {
   role: "Software Engineer & Builder",
   location: "Manipal, India",
   timezone: "Asia/Kolkata",
-  avatar: "/avatar.svg",
+  avatar: "/avatar.png",
   description:
     "Software engineer obsessed with AI systems, Python, TypeScript, and pixel-perfect craft. Measure twice, cut once, ship always.",
   github: "https://github.com/Dashetty",

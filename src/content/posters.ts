@@ -9,6 +9,7 @@ export type Poster = {
   quoteStyle: "hand" | "mono" | "serif";
   caption: string;
   story: string;
+  image: string;
   rotate: number;
   aspect: "3/4" | "4/3";
 };
@@ -24,6 +25,7 @@ export const posters: Poster[] = [
     caption: "Engineering Ethos",
     story:
       "My personal motto. High engineering precision and deliberate preparation, coupled with an unrelenting commitment to ship finished products to users.",
+    image: "/posters/motto.jpg",
     rotate: 3,
     aspect: "3/4",
   },
@@ -37,6 +39,7 @@ export const posters: Poster[] = [
     caption: "PPO Craft",
     story:
       "“If it's off by 2px, I'd notice it.” Balancing relentless craft and visual rigor with scalable system architecture.",
+    image: "/posters/ppo.jpg",
     rotate: -2,
     aspect: "3/4",
   },
@@ -50,6 +53,7 @@ export const posters: Poster[] = [
     caption: "240+ commits",
     story:
       "Building in the open, sharing code, process, and architectural decisions. Receptive to constructive critique and continuous learning.",
+    image: "/posters/process.jpg",
     rotate: 4,
     aspect: "4/3",
   },
@@ -63,6 +67,7 @@ export const posters: Poster[] = [
     caption: "Ownership",
     story:
       "Unable to sit straight without seeing a task through to clean completion. Ownership from inception to production.",
+    image: "/posters/drive.jpg",
     rotate: -1.5,
     aspect: "3/4",
   },

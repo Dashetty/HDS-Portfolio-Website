@@ -2,6 +2,7 @@
 
 import { Dialog } from "radix-ui";
 import { AnimatePresence, motion } from "motion/react";
+import Image from "next/image";
 import { useState } from "react";
 import { X } from "lucide-react";
 
@@ -22,31 +23,25 @@ const aspectStyles: Record<Poster["aspect"], string> = {
   "4/3": "aspect-[4/3]",
 };
 
-function PosterFace({ poster, large = false }: { poster: Poster; large?: boolean }) {
+function PosterFace({ poster }: { poster: Poster }) {
   return (
     <div
       className={cn(
-        "flex flex-col justify-between border border-neutral-700/60 bg-neutral-900 text-left",
-        large
-          ? "aspect-[4/3] rounded-lg p-5"
-          : cn("rounded-xs p-3", aspectStyles[poster.aspect]),
+        "flex flex-col justify-between border border-neutral-700/60 bg-neutral-900 p-3 text-left",
+        "rounded-xs",
+        aspectStyles[poster.aspect],
       )}
     >
       <span
         className={cn(
-          "font-mono font-bold tracking-wider uppercase",
+          "font-mono text-[9px] font-bold tracking-wider uppercase",
           posterTones[poster.tone],
-          large ? "text-[11px]" : "text-[9px]",
         )}
       >
         {poster.tag}
       </span>
-      <p className={cn(large ? "font-handwriting text-lg leading-snug text-white" : quoteStyles[poster.quoteStyle])}>
-        {poster.quote}
-      </p>
-      <span className={cn("font-mono text-neutral-400", large ? "text-[10px]" : "text-[8px]")}>
-        {poster.caption}
-      </span>
+      <p className={quoteStyles[poster.quoteStyle]}>{poster.quote}</p>
+      <span className="font-mono text-[8px] text-neutral-400">{poster.caption}</span>
     </div>
   );
 }
@@ -91,8 +86,14 @@ function PosterDialog({ poster, onClose }: { poster: Poster | null; onClose: () 
                     </button>
                   </Dialog.Close>
 
-                  <div className="mb-4 overflow-hidden rounded-lg border border-neutral-300 bg-neutral-900 dark:border-neutral-800">
-                    <PosterFace poster={poster} large />
+                  <div className="relative mb-4 h-[288px] overflow-hidden rounded-lg border border-neutral-300 bg-neutral-900 dark:border-neutral-800">
+                    <Image
+                      src={poster.image}
+                      alt={`Poster: ${poster.title}`}
+                      fill
+                      sizes="(min-width: 640px) 448px, 90vw"
+                      className="object-contain"
+                    />
                   </div>
 
                   <Dialog.Title className="font-handwriting text-lg text-neutral-900 dark:text-neutral-100">

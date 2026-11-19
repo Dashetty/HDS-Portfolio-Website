@@ -17,13 +17,12 @@ Source: `legacy/index.html` (793 lines), `legacy/styles.css` (132), `legacy/app.
 - `globals.css`: Tailwind v4 import, `@custom-variant dark`, notebook tokens, dot grid, halftone, masking tape, handwriting font utility.
 - Header (`site-header`, live `ist-clock`, `theme-toggle`), hero (`notebook-card` with typewriter/scribble/marker sequence, `floating-doodles`, `poster-wall` + Radix `Dialog`), projects (`projects-section`, `project-card`, `project-mockup`), footer.
 - `useTypewriter` (count + `onChar`/`onComplete`/`replay`), `useTypingSound` (mute persistence, no-op `play`), `useMounted`.
-- Local placeholders: `public/avatar.svg`, `public/favicon.svg`, `public/doodles/{brain,book,knight}.svg`.
+- Local placeholders replaced with the real assets, self-hosted: `public/avatar.png`, `public/doodles/{brain,book,knight}.png`, and the four poster photos in `public/posters/` (used by the dialog). Swap any file in place to change it — no code edits.
 - Verified in Chromium at 390 / 768 / 1133 / 1440 in dark + light, poster dialog open/close and Escape, no console errors. `tsc`, `eslint`, `next build` clean.
 
 ### Still open
 
 - **Audio**: name/library + files. Replace the `play` body in `src/hooks/use-typing-sound.ts`.
-- **Assets**: real avatar + doodles (drop-in replacement at the same paths).
 - Optional: generated OG image, `sitemap.ts`, `robots.ts` (Phase 6).
 - Optional: Prettier + `prettier-plugin-tailwindcss`, Playwright smoke tests (Phase 7).
 

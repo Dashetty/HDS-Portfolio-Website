@@ -13,10 +13,12 @@ export function FloatingDoodles() {
         className="w-20 cursor-grab transition-transform duration-300 hover:scale-110 active:cursor-grabbing lg:w-24 xl:w-28"
       >
         <Image
-          src="/doodles/brain.svg"
+          src="/doodles/brain.png"
           alt=""
-          width={112}
-          height={112}
+          loading="eager"
+          width={360}
+          height={292}
+          sizes="(min-width: 1280px) 112px, (min-width: 1024px) 96px, 80px"
           className="w-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]"
         />
       </motion.div>
@@ -27,10 +29,12 @@ export function FloatingDoodles() {
         className="relative w-20 transition-transform duration-300 hover:scale-110 lg:w-24 xl:w-28"
       >
         <Image
-          src="/doodles/book.svg"
+          src="/doodles/book.png"
           alt=""
-          width={112}
-          height={112}
+          loading="eager"
+          width={360}
+          height={260}
+          sizes="(min-width: 1280px) 112px, (min-width: 1024px) 96px, 80px"
           className="w-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]"
         />
         <Link
@@ -49,10 +53,12 @@ export function FloatingDoodles() {
         className="w-16 transition-transform duration-300 hover:scale-110 lg:w-20 xl:w-24"
       >
         <Image
-          src="/doodles/knight.svg"
+          src="/doodles/knight.png"
           alt=""
-          width={96}
-          height={96}
+          loading="eager"
+          width={174}
+          height={360}
+          sizes="(min-width: 1280px) 96px, (min-width: 1024px) 80px, 64px"
           className="w-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]"
         />
       </motion.div>
