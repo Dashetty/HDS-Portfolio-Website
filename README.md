@@ -1,73 +1,107 @@
-# Portfolio — Hero Section (Garvit Singla Inspiration)
+# Hardeep Dilip Shetty — Portfolio
 
-A faithful, modern reproduction of the hero section and navigation from [garvitsingla.in](https://www.garvitsingla.in/), built with clean semantic HTML5, modern Tailwind CSS, custom Google Fonts (`Gloria Hallelujah`, `JetBrains Mono`, `Inter`), and interactive JavaScript.
+My personal portfolio site: a fast, accessible single-page site built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4. It covers my experience, selected projects, open-source work, background, and writing.
 
----
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-087ea4?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://hds-portfolio-website.vercel.app)
 
-## ✨ Features Implemented
+**[Live site →](https://hds-portfolio-website.vercel.app)**
 
-1. **Floating Pill-Shaped Glassmorphism Navbar**:
-   - Navigation links (`home`, `work`, `craft`, `wins`, `writings`, `shelf`).
-   - **Live Indian Standard Time (IST)** clock with pulsing emerald status circle (updates in real-time).
-   - **Interactive Light / Dark Theme Switcher** with animated Sun / Moon slide toggle and `localStorage` persistence.
+![Portfolio home page](public/previews/home.jpg)
 
-2. **Notebook / Engineer's Scrapbook Aesthetic**:
-   - **Background Dot Grid**: Custom radial-gradient dot pattern for both light (`#fdfbf7`) and dark (`#0c0d12`) modes.
-   - **Translucent Masking Tape**: Skeuomorphic tape elements with blurred highlights and natural tilt angles.
-   - **Polaroid Profile Component**:
-     - Vintage polaroid photo frame with tape and halftone dot screen overlay.
-     - Handwritten `garvit` caption and bottom-left `✎ sketch` annotation.
-     - Hover lift and tilt physics.
-     - Click-to-replay trigger for the handwriting animation.
+## About
 
-3. **Handwriting Typewriter & Real-Time Audio Synthesis**:
-   - **Gloria Hallelujah** cursive typeface for the main greeting (`hey i am garvit singla`).
-   - Organic yellow highlighter marker behind the name.
-   - Hand-drawn SVG pencil scribble underline.
-   - **Web Audio API Graphite Synthesizer**: Procedurally synthesizes realistic pencil scratch sounds during typing (zero external audio files required!).
-   - **Audio Controls**: Replay button and Mute/Unmute toggle.
+I am a software engineer based in Manipal, India. I build reliable backends, applied AI tools, and clean web apps. This site is where I keep that work in one place: a short resume-style timeline, the projects I care about, the open-source I contribute to, and my writing.
 
-4. **Monospace Bio with Organic Highlighter Spans**:
-   - Color-coded highlighter spans (`low-level systems`, `C/C++`, `Rust`, `graphics`, `network protocols`, `memory management`, `from the metal up`).
-   - Interactive hover zoom effects.
+- **Email:** [hardeep.d.shetty@gmail.com](mailto:hardeep.d.shetty@gmail.com)
+- **GitHub:** [@Dashetty](https://github.com/Dashetty)
+- **LinkedIn:** [hardeep-shetty](https://www.linkedin.com/in/hardeep-shetty-aa5587396)
+- **Blog:** [Skald by Dash](https://skaldbydash.pages.dev/)
+- **Resume:** [PDF](public/HARDEEP_DILIP_SHETTY_Resume.pdf)
 
-5. **Handwritten Socials Pills**:
-   - Handwritten label `✎ socials ➔`.
-   - Naturally tilted pill buttons for GitHub, LinkedIn, Twitter, and Gmail with hand-drawn SVG vector icons.
+## What's on the page
 
-6. **Left Floating Doodles (Desktop)**:
-   - Floating Brain doodle sticker (`animate-float-1`).
-   - Floating Open Book sticker with `↗ my shelf ↗` badge (`animate-float-2`).
-   - Floating Chess Knight doodle sticker (`animate-float-3`).
+| Section | What it shows |
+| --- | --- |
+| Hero | Name, role, portrait, and links to resume, email, GitHub, LinkedIn, and blog |
+| Stack band | Scrolling band of the languages, frameworks, and tools I work with |
+| Experience | Roles and internships with the work I actually did in each |
+| Work | Selected projects with stack, focus, and result for each |
+| Open source | Repositories I have contributed to or published |
+| Background | Education and certifications |
+| Writing | Latest posts from my blog |
 
-7. **Right Motivational Gallery Wall (Desktop)**:
-   - Tilted polaroids pinned with masking tape:
-     - *"Go The Extra Mile"*
-     - *"Do It Badly But Do It"*
-     - *"1972 Andes Flight Survival"*
-     - *"Possibility of a Dream"*
-   - Interactive click-to-view modal with full-size artwork and story context.
+## Highlights
 
----
+- **Content lives in data, not markup.** Every section reads from `src/content/site.ts` and `src/content/projects.ts`, so updating the site means editing a typed object.
+- **Floating pill navigation.** A dock-style header that tracks the section you are reading, plus a compact dock on mobile.
+- **Live IST clock.** The header shows the current time in Indian Standard Time.
+- **Link previews on hover.** Project and blog links show a screenshot preview on hover on desktop.
+- **Motion with restraint.** Small reveal, marquee, and morph animations built on `motion`, with reduced-motion support.
+- **Self-hosted fonts.** Nohemi, Inter, and JetBrains Mono are served from the app, so there are no third-party font requests.
+- **Copy email in one click.** The footer copies my address to the clipboard instead of opening a mail client.
+- **Web Analytics.** Page views are measured with `@vercel/analytics`, which needs no cookie banner.
 
-## 🚀 How to Run Locally
+## Tech stack
 
-Since this is built with zero-dependency modern standards, you can run it immediately with Python:
+- **Framework:** Next.js 16 (App Router, Turbopack, Cache Components)
+- **UI:** React 19, TypeScript, Tailwind CSS v4
+- **Animation:** Motion (`motion/react`)
+- **Icons:** Lucide
+- **Analytics:** Vercel Web Analytics
+- **Deployment:** Vercel
 
-```bash
-# In this directory:
-python3 -m http.server 3000
+## Project structure
+
+```
+src/
+├── app/                  # App Router entry: layout, page, global styles, fonts
+├── components/
+│   ├── hero/             # Hero section and role morph
+│   ├── experience/       # Experience and background sections
+│   ├── projects/         # Work and open-source sections
+│   ├── site/             # Header, footer, IST clock, writing, stack band
+│   ├── motion/           # Marquee, dock, text morph
+│   └── ui/               # Reveal, highlighted text, link preview, tape
+├── content/              # site.ts and projects.ts — all copy and data
+├── lib/                  # Utilities, easing, motion presets
+└── fonts.ts              # Font configuration
+public/                   # Portrait, resume, posters, and link previews
 ```
 
-Then open `http://localhost:3000` in your web browser. Or simply open `index.html` directly in any modern browser!
+## Running locally
 
----
+You need Node.js 20 or newer and pnpm.
 
-## 🎨 How to Personalize for Yourself (Hardeep)
+```bash
+# install dependencies
+pnpm install
 
-To change the name and links to your own:
-1. Open `index.html` and replace:
-   - `garvit singla` with `hardeep shetty`
-   - Social links (`href="https://github.com/..."`, `https://linkedin.com/in/...`)
-   - The photo in the polaroid container with your own photo
-2. Open `app.js` and change `const fullText = "garvit singla";` to your name if you want the typewriter animation to type your name.
+# start the dev server on http://localhost:3000
+pnpm dev
+
+# production build and serve
+pnpm build
+pnpm start
+
+# lint
+pnpm lint
+```
+
+## Editing content
+
+- `src/content/site.ts` — name, role, contact links, nav items, experience, skills, and education.
+- `src/content/projects.ts` — project cards: title, summary, chips, stack, and links.
+- `src/app/globals.css` — colors, spacing, and theme tokens.
+- `public/` — portrait, resume PDF, and hover preview images.
+
+## Analytics
+
+Page views are collected with Vercel Web Analytics. The `<Analytics />` component is mounted in `src/app/layout.tsx`, and data appears in the Vercel dashboard under the project's **Analytics** tab. It only reports on Vercel deployments; locally it stays silent.
+
+## Deployment
+
+The site deploys to Vercel on every push to `main`. Any host that supports Next.js works too: run `pnpm build` and serve the result with `pnpm start`.
