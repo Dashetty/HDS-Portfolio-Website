@@ -1,50 +1,213 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  --color-bg-canvas: #F3F1EC;
+  --color-bg-surface: #FAF8F4;
+  --color-bg-subtle: #E8E5DE;
+  --color-border: #DCD7CC;
+  --color-border-strong: #C2BCB0;
+  --color-text-primary: #171917;
+  --color-text-secondary: #4D524D;
+  --color-text-muted: #686E68;
+  --color-primary: #1E4635;
+  --color-primary-hover: #143326;
+  --color-accent: #1E4635;
+  --color-accent-hover: #143326;
+  --color-accent-soft: #CFE3D7;
+  --color-highlight-bg: #C1DFCD;
+  --color-highlight-ink: #0E291D;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
 
 @theme inline {
+  --font-display: var(--font-nohemi);
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains);
-  --font-handwriting: var(--font-gloria);
+  --color-canvas: var(--color-bg-canvas);
+  --color-surface: var(--color-bg-surface);
+  --color-subtle: var(--color-bg-subtle);
+  --color-border-hairline: var(--color-border);
+  --color-border-emphasis: var(--color-border-strong);
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
 }
 
 @theme {
-  --color-notebook-light: #fdfbf7;
-  --color-notebook-dark: #12131a;
-  --color-paper: #faf7ee;
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee-vertical: marquee-vertical 30s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-100% - var(--gap, 0.75rem)));
+    }
+  }
+
+  @keyframes marquee-vertical {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(calc(-100% - var(--gap, 0.75rem)));
+    }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    scroll-padding-block-start: 5.5rem;
+    color-scheme: light;
   }
 
   body {
-    background-color: #0c0d12;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-color: var(--color-bg-canvas);
+    background-image: radial-gradient(rgba(23, 25, 23, 0.05) 1px, transparent 1px);
     background-size: 24px 24px;
+    color: var(--color-text-primary);
   }
 
   ::selection {
-    background-color: rgba(251, 191, 36, 0.3);
-    color: #fde68a;
+    background-color: #C1DFCD;
+    color: #0E291D;
   }
 }
 
-/* Halftone dot screen used on the polaroid photo */
-.halftone-overlay {
-  background-image: radial-gradient(#fff 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
+/* Warm translucent paper tape for the portrait frame */
+.masking-tape {
+  background: rgba(224, 200, 152, 0.55);
+  border-top: 1px solid rgba(196, 168, 114, 0.45);
+  border-bottom: 1px solid rgba(196, 168, 114, 0.45);
+  backdrop-filter: blur(2px);
+  box-shadow: 0 1px 3px rgba(23, 25, 23, 0.08);
 }
 
-/* Translucent masking tape */
-.masking-tape {
-  background: rgba(245, 158, 11, 0.28);
-  border-top: 1px solid rgba(251, 191, 36, 0.4);
-  border-bottom: 1px solid rgba(251, 191, 36, 0.4);
-  backdrop-filter: blur(2px);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+/* High-contrast botanical editorial highlight */
+.mark-highlight {
+  background-color: var(--color-highlight-bg);
+  color: var(--color-highlight-ink);
+  font-weight: 600;
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  box-shadow: inset 0 -1.5px 0 rgba(30, 70, 53, 0.34);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Two-tone split micro-badge matching editorial directory rows */
+.split-chip {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.split-chip-label {
+  background-color: var(--color-accent);
+  color: #FAF8F4;
+  padding: 0.35rem 0.5rem;
+  font-weight: 500;
+}
+
+.split-chip-value {
+  background-color: var(--color-accent-soft);
+  color: var(--color-highlight-ink);
+  padding: 0.35rem 0.5rem;
+  font-weight: 600;
+}
+
+/* Dotted editorial link underline */
+.link-dotted {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-border-strong);
+  transition: color 150ms var(--ease-out), text-decoration-color 150ms var(--ease-out);
+}
+
+.link-dotted:hover {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Compositor-only Hero entrance stagger */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes preview-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 440ms var(--ease-out) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 50ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 110ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 170ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 230ms;
+}
+
+.preview-card {
+  transform-origin: var(--radix-hover-card-content-transform-origin);
+  animation: preview-in 180ms var(--ease-out) both;
+}
+
+.portrait-tilt {
+  transform: rotate(0.75deg);
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .portrait-tilt:hover {
+    transform: rotate(0deg) translateY(-2px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -52,11 +215,14 @@
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .hero-enter,
+  .preview-card {
+    animation-name: hero-fade;
+    animation-duration: 180ms;
+  }
+
+  .portrait-tilt {
+    transform: none;
+    transition-duration: 0.01ms;
   }
 }

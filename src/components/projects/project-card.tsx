@@ -1,66 +1,82 @@
-import type { Project } from "@/content/projects";
-import { projectAccents } from "@/lib/accents";
-import { cn } from "@/lib/utils";
+import { ArrowUpRight } from "lucide-react";
 
-import { ProjectLinks, ProjectMockup } from "./project-mockup";
+import { HighlightedText } from "@/components/ui/highlighted-text";
+import { LinkPreview } from "@/components/ui/link-preview";
+import type { Project } from "@/content/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const accent = projectAccents[project.accent];
-  const stampRotate = Number(project.index) % 2 === 0 ? "rotate-[1.5deg]" : "rotate-[-1.5deg]";
+  const titleLink = (
+    <a
+      href={project.primaryHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+    >
+      {project.title}
+    </a>
+  );
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e7e1d0] bg-[#faf7ee]/95 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_14px_36px_rgba(0,0,0,0.09)] sm:rounded-3xl sm:p-5 dark:border-neutral-800/90 dark:bg-[#12131a]/95 dark:shadow-[0_12px_32px_rgba(0,0,0,0.35)]">
-      <div
-        aria-hidden="true"
-        className={cn("pointer-events-none absolute top-0 right-4 z-20 h-4 w-16 -rotate-3 border-y", accent.tape)}
-      />
-
-      <div>
-        <ProjectMockup mockup={project.mockup} />
-
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
-            № {project.index} · {project.meta}
-          </span>
-          <span
-            className={cn(
-              "inline-block rounded-[3px] border px-2 py-0.5 font-mono text-[9px] font-bold tracking-wider shadow-2xs",
-              accent.stamp,
-              stampRotate,
+    <article className="group border-t border-[var(--color-border)] py-6 transition-colors duration-200 ease-[var(--ease-out)] hover:border-[var(--color-accent)] sm:py-7">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
+        <div className="min-w-0">
+          <h3 className="font-display text-[1.75rem] leading-[1.06] font-medium tracking-[-0.03em] text-[var(--color-text-primary)] transition-colors duration-200 ease-[var(--ease-out)] group-hover:text-[var(--color-accent)] sm:text-[2.35rem]">
+            {project.preview ? (
+              <LinkPreview
+                imageSrc={project.preview.src}
+                imageAlt={project.preview.alt}
+                domain={project.preview.domain}
+                side="top"
+                align="start"
+              >
+                {titleLink}
+              </LinkPreview>
+            ) : (
+              titleLink
             )}
-          >
-            {project.stamp}
-          </span>
+          </h3>
+
+          <p className="mt-2 max-w-[54ch] text-[15px] leading-[1.55] text-pretty text-[var(--color-text-secondary)] transition-colors duration-200 ease-[var(--ease-out)] group-hover:text-[var(--color-accent)]">
+            <HighlightedText parts={project.summary} />
+          </p>
+
+          <p className="mt-2.5 font-mono text-xs tabular-nums text-[var(--color-text-muted)]">
+            {project.stack.join(" · ")}
+          </p>
         </div>
 
-        <h3
-          className={cn(
-            "text-lg font-semibold tracking-tight text-neutral-900 transition-colors sm:text-xl dark:text-neutral-100",
-            accent.hoverTitle,
-          )}
-        >
-          {project.title} {project.emoji}
-        </h3>
-        <p className="mt-0.5 font-handwriting text-xs text-neutral-500 dark:text-neutral-400">
-          {project.subtitle}
-        </p>
-        <p className="mt-2.5 text-xs leading-relaxed text-neutral-600 sm:text-[13px] dark:text-neutral-300">
-          {project.description}
-        </p>
-
-        <div className="mt-3.5 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-md border border-neutral-300/70 bg-white/50 px-2 py-0.5 font-mono text-[10px] text-neutral-600 dark:border-neutral-700 dark:bg-neutral-900/50 dark:text-neutral-400"
-            >
-              {tech}
+        <div className="flex flex-col items-start gap-2 md:items-end">
+          {project.chips.map((chip) => (
+            <span key={chip.label} className="split-chip">
+              <span className="split-chip-label">{chip.label}</span>
+              <span className="split-chip-value">{chip.value}</span>
             </span>
           ))}
+
+          <div className="mt-1.5 flex items-center gap-4">
+            {project.secondaryLink ? (
+              <a
+                href={project.secondaryLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-dotted font-mono text-xs font-medium text-[var(--color-text-secondary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+              >
+                {project.secondaryLink.label}
+              </a>
+            ) : null}
+
+            <a
+              href={project.primaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.title}`}
+              className="inline-flex items-center justify-center rounded-sm p-1 text-[var(--color-text-primary)] transition-[transform,color] duration-200 ease-[var(--ease-out)] group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+            >
+              <ArrowUpRight className="h-5 w-5" strokeWidth={1.4} />
+            </a>
+          </div>
         </div>
       </div>
-
-      <ProjectLinks project={project} />
     </article>
   );
 }

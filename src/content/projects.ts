@@ -1,181 +1,161 @@
-export type Accent = "amber" | "purple" | "sky" | "emerald";
+import type { TextPart } from "./site";
 
-export type ProjectLinkIcon = "globe" | "github" | "play" | "chat";
+export type SplitChip = {
+  label: string;
+  value: string;
+};
 
-export type ProjectMockup =
-  | {
-      kind: "browser";
-      url: string;
-      badge: string;
-      brand: string;
-      brandRight: string;
-      headline: string;
-      subline: string;
-      footerLeft: string;
-      footerRight: string;
-    }
-  | {
-      kind: "terminal";
-      url: string;
-      badge: string;
-      query: string;
-      status: string;
-      citation: string;
-      footerLeft: string;
-      footerRight: string;
-    }
-  | { kind: "whatsapp"; url: string; badge: string }
-  | { kind: "grid"; url: string; badge: string };
+export type ProjectPreview = {
+  src: string;
+  domain: string;
+  alt: string;
+};
 
 export type Project = {
   slug: string;
-  index: string;
-  emoji: string;
   title: string;
-  subtitle: string;
-  description: string;
-  meta: string;
-  stamp: string;
-  accent: Accent;
-  mockup: ProjectMockup;
+  summary: TextPart[];
+  chips: SplitChip[];
   stack: string[];
-  links: { label: string; href: string; icon: ProjectLinkIcon; primary?: boolean }[];
+  primaryHref: string;
+  secondaryLink?: {
+    label: string;
+    href: string;
+  };
+  preview?: ProjectPreview;
 };
 
 export const projects: Project[] = [
   {
-    slug: "rohit-contracting",
-    index: "001",
-    emoji: "🏛️",
-    title: "Rohit Contracting LLC",
-    subtitle: "Production website for Dubai luxury villa construction firm",
-    description:
-      "Engineered a production web platform for a turnkey contracting firm in Dubai specializing in luxury private villas and turnkey civil contracting. Designed with pixel-perfect responsive ergonomics, fast modern layout, and high-impact visual storytelling.",
-    meta: "client product · architecture",
-    stamp: "[PRODUCTION]",
-    accent: "amber",
-    mockup: {
-      kind: "browser",
-      url: "rohitcontracting.com",
-      badge: "Dubai, UAE",
-      brand: "ROHIT CONTRACTING LLC",
-      brandRight: "LUXURY VILLAS",
-      headline: "Turnkey Architectural Contracting",
-      subline: "High-end bespoke villas & commercial design",
-      footerLeft: "Next.js · TypeScript",
-      footerRight: "● Live Production",
-    },
-    stack: ["TypeScript", "Next.js", "Tailwind CSS", "Production Client"],
-    links: [
-      {
-        label: "launch details",
-        href: "https://github.com/Dashetty/RohitContractingLLC",
-        icon: "globe",
-        primary: true,
-      },
-      {
-        label: "github",
-        href: "https://github.com/Dashetty/RohitContractingLLC",
-        icon: "github",
-      },
+    slug: "confi-invoice",
+    title: "Confi_Invoice",
+    summary: [
+      { text: "Extracts receipt data automatically and " },
+      { text: "routes uncertain invoices to a human review queue", highlight: true },
+      { text: "—keeping " },
+      { text: "every raw prediction and edit auditable", highlight: true },
+      { text: "." },
     ],
+    chips: [
+      { label: "Focus", value: "Applied AI · Backend" },
+      { label: "Result", value: "≥ 0.85 confidence gate" },
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "Next.js", "Docker"],
+    primaryHref: "https://github.com/Dashetty/Confi_Invoice",
   },
   {
     slug: "getmecontext",
-    index: "002",
-    emoji: "🧠",
     title: "GetMeContext",
-    subtitle: "RAG-powered PDF question answering with grounded citations",
-    description:
-      "Engineered an intelligent multi-document Question-Answering engine leveraging Retrieval-Augmented Generation (RAG). Extracts embeddings using ChromaDB vector store and retrieves relevant context through LangChain and Google Gemini with verifiable source chunks.",
-    meta: "ai systems · rag retrieval",
-    stamp: "[OPEN SOURCE]",
-    accent: "purple",
-    mockup: {
-      kind: "terminal",
-      url: "getmecontext.ai",
-      badge: "RAG Engine",
-      query: 'QUERY: "Analyze risk clauses in document"',
-      status: "ChromaDB Vector: 0.94",
-      citation:
-        '[Cited Source p. 14]: "Liability cap limited to aggregate fees paid in preceding 12 months..."',
-      footerLeft: "LangChain · Gemini API",
-      footerRight: "Grounded Citation",
+    summary: [
+      { text: "Multi-PDF search and " },
+      { text: "MCP server", highlight: true },
+      { text: " that " },
+      { text: "cites exact page numbers", highlight: true },
+      { text: " and " },
+      { text: "refuses to guess", highlight: true },
+      { text: " when the documents don't support an answer." },
+    ],
+    chips: [
+      { label: "Focus", value: "RAG · MCP Server" },
+      { label: "Result", value: "100% recall@5 · 113 tests" },
+    ],
+    stack: ["Python", "MCP", "LangChain", "ChromaDB", "Gemini API"],
+    primaryHref: "https://github.com/Dashetty/GetMeContext",
+  },
+  {
+    slug: "rohit-contracting",
+    title: "Rohit Contracting LLC",
+    summary: [
+      { text: "Production website", highlight: true },
+      { text: " designed and built for a " },
+      { text: "luxury villa construction firm in Dubai", highlight: true },
+      { text: "." },
+    ],
+    chips: [
+      { label: "Focus", value: "Full Stack · Client" },
+      { label: "Status", value: "Live in Dubai, UAE" },
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    primaryHref: "https://www.rohitcontracting.ae/",
+    secondaryLink: {
+      label: "GitHub",
+      href: "https://github.com/Dashetty/RohitContractingLLC",
     },
-    stack: ["Python", "LangChain", "Gemini API", "ChromaDB", "Streamlit"],
-    links: [
+    preview: {
+      src: "/previews/rohit-contracting.jpg",
+      domain: "rohitcontracting.ae",
+      alt: "Rohit Contracting LLC live website preview",
+    },
+  },
+];
+
+export type OpenSourceContribution = {
+  repo: string;
+  summary: TextPart[];
+  prs: {
+    label: string;
+    href: string;
+    title: string;
+  }[];
+};
+
+export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    repo: "BetterDevOrg / Protocol",
+    summary: [
+      { text: "Built a " },
+      { text: "reusable accessible loading spinner", highlight: true },
+      { text: " and added " },
+      { text: "Next.js server-component SEO metadata", highlight: true },
+      { text: " for /login and /profile." },
+    ],
+    prs: [
       {
-        label: "demo repository",
-        href: "https://github.com/Dashetty/GetMeContext",
-        icon: "globe",
-        primary: true,
+        label: "#36",
+        href: "https://github.com/BetterDevOrg/Protocol/pull/36",
+        title: "feat(ui): add reusable spinner and adopt on profile loading state",
       },
       {
-        label: "github",
-        href: "https://github.com/Dashetty/GetMeContext",
-        icon: "github",
+        label: "#34",
+        href: "https://github.com/BetterDevOrg/Protocol/pull/34",
+        title: "feat(profile): add SEO metadata via server-component layout",
+      },
+      {
+        label: "#32",
+        href: "https://github.com/BetterDevOrg/Protocol/pull/32",
+        title: "feat(login): add SEO metadata via server-component layout",
       },
     ],
   },
   {
-    slug: "whatsapp-sidebar-hover",
-    index: "003",
-    emoji: "💬",
-    title: "WhatsApp Sidebar Hover",
-    subtitle: "Distraction-free minimalist UI extension for WhatsApp Web",
-    description:
-      "Built an unobtrusive productivity extension that hides the crowded WhatsApp chat list when not in use. Smoothly slides the panel in only when the cursor hovers the left screen boundary, preserving focus and privacy during desktop work.",
-    meta: "browser extension · focus tool",
-    stamp: "[EXTENSION]",
-    accent: "sky",
-    mockup: {
-      kind: "whatsapp",
-      url: "chrome://extensions/whatsapp-focus",
-      badge: "Zero Distraction",
-    },
-    stack: ["JavaScript", "CSS3 Hardware Acceleration", "Chrome Extension API"],
-    links: [
+    repo: "clayseal / clayseal-identity",
+    summary: [
+      { text: "Added a runnable " },
+      { text: "Express JWT verification example", highlight: true },
+      { text: " with " },
+      { text: "JWKS, issuer, and audience validation", highlight: true },
+      { text: "." },
+    ],
+    prs: [
       {
-        label: "view project",
-        href: "https://github.com/Dashetty/WhatsApp-Sidebar-hover",
-        icon: "chat",
-        primary: true,
-      },
-      {
-        label: "github",
-        href: "https://github.com/Dashetty/WhatsApp-Sidebar-hover",
-        icon: "github",
+        label: "#22",
+        href: "https://github.com/clayseal/clayseal-identity/pull/22",
+        title: "examples: add minimal Express verifier example",
       },
     ],
   },
   {
-    slug: "youtube-grid-fix",
-    index: "004",
-    emoji: "📺",
-    title: "YouTube Multi-Column Grid Fix",
-    subtitle: "Anti-Shorts, widescreen multi-column grid optimizer",
-    description:
-      "Custom script and extension that reconstructs the YouTube desktop feed into an expansive 6-column grid. Automatically purges algorithmic Shorts shelves, suppresses intrusive banners, and corrects channel page search layout defects.",
-    meta: "browser extension · feed ergonomics",
-    stamp: "[EXTENSION]",
-    accent: "emerald",
-    mockup: {
-      kind: "grid",
-      url: "youtube.com/feed [dense-grid]",
-      badge: "Shorts Blocked",
-    },
-    stack: ["JavaScript", "CSS Grid", "UserScripts"],
-    links: [
+    repo: "lingdojo / kana-dojo",
+    summary: [
+      { text: "Contributed " },
+      { text: "community trivia content", highlight: true },
+      { text: " to the open-source Japanese learning platform." },
+    ],
+    prs: [
       {
-        label: "extension source",
-        href: "https://github.com/Dashetty/YouTube-Layout-Fix---Optimized-for-Multi-Column-Grid-No-Shorts",
-        icon: "play",
-        primary: true,
-      },
-      {
-        label: "github",
-        href: "https://github.com/Dashetty/YouTube-Layout-Fix---Optimized-for-Multi-Column-Grid-No-Shorts",
-        icon: "github",
+        label: "#19007",
+        href: "https://github.com/lingdojo/kana-dojo/pull/19007",
+        title: "content: add new trivia question",
       },
     ],
   },

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 
+import { Reveal } from "@/components/ui/reveal";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 
@@ -8,37 +9,40 @@ import { ProjectCard } from "./project-card";
 export function ProjectsSection() {
   return (
     <section
-      id="projects"
-      aria-label="Highlighted Products and Systems"
-      className="relative mx-auto mt-6 mb-24 w-full max-w-4xl scroll-mt-24 px-4 sm:px-6"
+      id="work"
+      aria-label="Selected Work"
+      className="mx-auto w-full max-w-[1040px] scroll-mt-20 border-t border-[var(--color-border)]/70 px-6 py-10 sm:px-10 sm:py-14"
     >
-      <div className="mb-8 flex flex-col gap-2 border-b border-neutral-200/60 pb-3 sm:flex-row sm:items-baseline sm:justify-between dark:border-neutral-800/60">
-        <div>
-          <h2 className="flex flex-wrap items-center gap-2 font-handwriting text-2xl text-neutral-800 sm:text-3xl dark:text-neutral-100">
-            <span>things i’ve built &amp; shipped</span>
-            <span className="font-mono text-xs font-normal text-neutral-400 dark:text-neutral-500">
-              ({projects.length} featured)
-            </span>
+      <Reveal>
+        <span className="font-mono text-xs tabular-nums text-[var(--color-text-muted)]">
+          02
+        </span>
+
+        <div className="mt-1 mb-6 flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-3xl leading-[1.08] font-medium tracking-[-0.025em] text-[var(--color-text-primary)] sm:text-[2.15rem]">
+            Selected Work
           </h2>
-          <p className="mt-1 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            Client products, AI query engines, and focused power-user tools.
-          </p>
+
+          <a
+            href={site.repos}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-dotted group inline-flex items-center gap-1 font-mono text-xs font-medium tabular-nums text-[var(--color-text-secondary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+          >
+            <span>All {site.repoCount} repos</span>
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-180 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={1.75}
+            />
+          </a>
         </div>
+      </Reveal>
 
-        <a
-          href={site.repos}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden items-center gap-1 font-mono text-xs text-neutral-500 transition-colors hover:text-amber-600 sm:inline-flex dark:text-neutral-400 dark:hover:text-amber-400"
-        >
-          <span>view all {site.repoCount} repos</span>
-          <ArrowUpRight className="h-3 w-3" />
-        </a>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+      <div className="border-b border-[var(--color-border)]">
+        {projects.map((project, index) => (
+          <Reveal key={project.slug} delay={index * 0.06}>
+            <ProjectCard project={project} />
+          </Reveal>
         ))}
       </div>
     </section>

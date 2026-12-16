@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local raw font & photo sources (optimized copies live in src/app/fonts & public/)
+/Nohemi.zip
+/Nohemi/
+/public/HARDEEP_NNM22IS053.jpg
+/pnpm-lock.yaml
+/pnpm-workspace.yaml

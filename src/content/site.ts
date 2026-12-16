@@ -1,94 +1,103 @@
-export type MarkerColor = "amber" | "sky" | "orange" | "emerald";
-
-export type BioSegment = {
+export type TextPart = {
   text: string;
-  marker?: MarkerColor;
-  rotate?: number;
+  highlight?: boolean;
 };
 
 export const site = {
   name: "Hardeep Dilip Shetty",
-  displayName: "hardeep shetty",
-  firstName: "hardeep",
-  role: "Software Engineer & Builder",
+  shortName: "Hardeep Shetty",
+  role: "Software Engineer",
   location: "Manipal, India",
+  captionLocation: "Manipal, IN",
   timezone: "Asia/Kolkata",
-  avatar: "/avatar.png",
-  description:
-    "Software engineer obsessed with AI systems, Python, TypeScript, and pixel-perfect craft. Measure twice, cut once, ship always.",
+  portrait: "/hardeep-portrait.jpg",
+  resume: "/HARDEEP_DILIP_SHETTY_Resume.pdf",
+  email: "hardeep.d.shetty@gmail.com",
   github: "https://github.com/Dashetty",
   repos: "https://github.com/Dashetty?tab=repositories",
   repoCount: 26,
+  linkedin: "https://www.linkedin.com/in/hardeep-shetty-aa5587396",
+  blog: "https://skaldbydash.pages.dev/",
+  blogDomain: "skaldbydash.pages.dev",
+  blogPreview: "/previews/skald-blog.jpg",
+  blogName: "Skald by Dash",
+  motto: "Measure twice, cut once, ship always.",
+  description:
+    "Software engineer shipping reliable backends, applied AI pipelines, and clean full-stack web applications.",
 } as const;
 
 export const nav = [
-  { label: "home", href: "#home" },
-  { label: "work", href: "#projects" },
-  { label: "repos", href: site.repos, external: true },
-  { label: "github", href: site.github, external: true, hideOnMobile: true },
+  { label: "Experience", href: "#experience" },
+  { label: "Work", href: "#work" },
+  { label: "Open Source", href: "#open-source", hideOnMobile: true },
+  { label: "Background", href: "#background", hideOnMobile: true },
+  { label: "Writing", href: "#writing" },
 ] as const;
 
-export const bio: BioSegment[][] = [
-  [
-    { text: "Software engineer obsessed with " },
-    { text: "AI systems", marker: "amber", rotate: -0.6 },
-    { text: ", " },
-    { text: "Python", marker: "sky", rotate: 0.5 },
-    { text: ", " },
-    { text: "TypeScript", marker: "orange", rotate: -0.4 },
-    { text: ", and " },
-    { text: "pixel-perfect craft", marker: "emerald", rotate: 0.6 },
-    { text: "." },
-  ],
-  [
-    { text: "Studying resilient computing from " },
-    { text: "distributed systems", marker: "sky", rotate: -0.5 },
-    { text: " to " },
-    { text: "scalable architecture", marker: "emerald", rotate: 0.4 },
-    { text: "." },
-  ],
-  [
-    { text: "Measure twice, cut once, and committed to " },
-    { text: "shipping always", marker: "amber", rotate: -0.5 },
-    { text: "." },
-  ],
-];
-
-export type SocialIcon = "github" | "linkedin" | "source" | "contact";
-
-export const socials: {
-  label: string;
-  href: string;
-  icon: SocialIcon;
-  rotate: string;
-  hover: string;
+export const experience: {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  bullets: TextPart[][];
 }[] = [
   {
-    label: "github",
-    href: site.github,
-    icon: "github",
-    rotate: "-1.5deg",
-    hover: "hover:text-black dark:hover:text-white hover:border-neutral-800 dark:hover:border-neutral-300",
-  },
-  {
-    label: "linkedin",
-    href: "https://linkedin.com/in/hardeep-shetty",
-    icon: "linkedin",
-    rotate: "1.2deg",
-    hover: "hover:text-blue-600 dark:hover:text-sky-400 hover:border-blue-400 dark:hover:border-sky-500",
-  },
-  {
-    label: "source",
-    href: "https://github.com/Dashetty/Hardeep-Shetty-Portfolio",
-    icon: "source",
-    rotate: "-1deg",
-    hover: "hover:text-black dark:hover:text-white hover:border-neutral-800 dark:hover:border-neutral-300",
-  },
-  {
-    label: "contact",
-    href: site.github,
-    icon: "contact",
-    rotate: "2deg",
-    hover: "hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-300 dark:hover:border-rose-500",
+    company: "DataTurtles",
+    role: "Software Engineer Intern",
+    period: "Jun 2025 – Jul 2025",
+    location: "Noida, India · Remote",
+    bullets: [
+      [
+        { text: "Improved " },
+        { text: "Express.js and PostgreSQL", highlight: true },
+        { text: " backend modules for an email campaign platform." },
+      ],
+      [
+        { text: "Integrated " },
+        { text: "SendGrid", highlight: true },
+        { text: " for bulk delivery and verified API reliability with Postman." },
+      ],
+    ],
   },
 ];
+
+export const education = {
+  school: "NMAM Institute of Technology, Nitte",
+  degree: "B.Tech in Information Science Engineering",
+  period: "2022 – 2026",
+  cgpa: "8.73",
+  leadership: "Secretary, VISTA Club, NMAMIT",
+} as const;
+
+export const certifications = [
+  {
+    title: "Introduction to Model Context Protocol",
+    issuer: "Claude Academy",
+    date: "Dec 2026",
+    href: "https://academy.claude.com/verify/6fbab41e3227a491641c8dfb1962af78",
+  },
+  {
+    title: "Juniper Networks Certified Associate – Junos (JNCIA-Junos)",
+    issuer: "Juniper Networks",
+    date: "Aug 2025",
+  },
+] as const;
+
+export const skillGroups = [
+  {
+    label: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "SQL"],
+  },
+  {
+    label: "Backend & Web",
+    items: ["FastAPI", "Node.js", "Express.js", "Next.js", "REST APIs", "Tailwind CSS"],
+  },
+  {
+    label: "AI & Data",
+    items: ["MCP", "LangChain", "RAG", "LLM Evaluation", "PostgreSQL", "ChromaDB"],
+  },
+  {
+    label: "DevOps & Testing",
+    items: ["Docker", "GitHub Actions", "CI/CD", "pytest", "Git", "Linux"],
+  },
+] as const;
