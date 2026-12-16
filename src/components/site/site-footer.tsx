@@ -1,7 +1,7 @@
 import { FileText } from "lucide-react";
 
 import { Reveal } from "@/components/ui/reveal";
-import { site } from "@/content/site";
+import { resumes, site } from "@/content/site";
 
 import { CopyEmail } from "./copy-email";
 
@@ -21,15 +21,30 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={site.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-            >
-              <FileText className="h-4 w-4" strokeWidth={1.75} />
-              <span>View Resume</span>
-            </a>
+            {resumes.map((resume, index) => (
+              <a
+                key={resume.id}
+                href={resume.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={resume.description}
+                className={
+                  index === 0
+                    ? "inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                    : "inline-flex items-center gap-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
+                }
+              >
+                <FileText
+                  className={
+                    index === 0
+                      ? "h-4 w-4"
+                      : "h-4 w-4 text-[var(--color-text-secondary)]"
+                  }
+                  strokeWidth={1.75}
+                />
+                <span>{resume.label}</span>
+              </a>
+            ))}
             <CopyEmail />
           </div>
         </div>
@@ -64,14 +79,6 @@ export function SiteFooter() {
             className="link-dotted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
           >
             Blog
-          </a>
-          <a
-            href={site.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="link-dotted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-accent)]"
-          >
-            Resume
           </a>
         </div>
       </div>

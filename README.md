@@ -20,13 +20,14 @@ I am a software engineer based in Manipal, India. I build reliable backends, app
 - **GitHub:** [@Dashetty](https://github.com/Dashetty)
 - **LinkedIn:** [hardeep-shetty](https://www.linkedin.com/in/hardeep-shetty-aa5587396)
 - **Blog:** [Skald by Dash](https://skaldbydash.pages.dev/)
-- **Resume:** [PDF](public/HARDEEP_DILIP_SHETTY_Resume.pdf)
+- **Resume — Backend & AI:** [PDF](public/resumes/Hardeep-Shetty-Backend-AI-Resume.pdf). REST APIs, PostgreSQL, RAG/MCP services, evaluation pipelines, and CI quality gates.
+- **Resume — Full-Stack & AI Automation:** [PDF](public/resumes/Hardeep-Shetty-Full-Stack-AI-Automation-Resume.pdf). Live client sites, LLM integrations, backend services, and end-to-end delivery.
 
 ## What's on the page
 
 | Section | What it shows |
 | --- | --- |
-| Hero | Name, role, portrait, and links to resume, email, GitHub, LinkedIn, and blog |
+| Hero | Name, role, portrait, both role-specific resumes, and links to email, GitHub, LinkedIn, and blog |
 | Stack band | Scrolling band of the languages, frameworks, and tools I work with |
 | Experience | Roles and internships with the work I actually did in each |
 | Work | Selected projects with stack, focus, and result for each |
@@ -37,6 +38,7 @@ I am a software engineer based in Manipal, India. I build reliable backends, app
 ## Highlights
 
 - **Content lives in data, not markup.** Every section reads from `src/content/site.ts` and `src/content/projects.ts`, so updating the site means editing a typed object.
+- **Two clearly labeled resumes.** Recruiters can pick the **Backend & AI** resume or the **Full-Stack & AI Automation** resume; each button says who it is for, and the header menu lists both with one-line descriptions.
 - **Floating pill navigation.** A dock-style header that tracks the section you are reading, plus a compact dock on mobile.
 - **Live IST clock.** The header shows the current time in Indian Standard Time.
 - **Link previews on hover.** Project and blog links show a screenshot preview on hover on desktop.
@@ -69,7 +71,7 @@ src/
 ├── content/              # site.ts and projects.ts — all copy and data
 ├── lib/                  # Utilities, easing, motion presets
 └── fonts.ts              # Font configuration
-public/                   # Portrait, resume, posters, and link previews
+public/                   # Portrait, resumes, posters, and link previews
 ```
 
 ## Running locally
@@ -93,10 +95,10 @@ pnpm lint
 
 ## Editing content
 
-- `src/content/site.ts` — name, role, contact links, nav items, experience, skills, and education.
+- `src/content/site.ts` — name, role, contact links, resume labels and descriptions, nav items, experience, skills, and education.
 - `src/content/projects.ts` — project cards: title, summary, chips, stack, and links.
 - `src/app/globals.css` — colors, spacing, and theme tokens.
-- `public/` — portrait, resume PDF, and hover preview images.
+- `public/resumes/` — the two resume PDFs. Replace a file to update the text; keep the same name.
 
 ## Analytics
 

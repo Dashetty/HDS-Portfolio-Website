@@ -4,7 +4,7 @@ import { ArrowUpRight, FileText, Mail } from "lucide-react";
 import { IstClock } from "@/components/site/ist-clock";
 import { LinkPreview } from "@/components/ui/link-preview";
 import { Tape } from "@/components/ui/tape";
-import { site } from "@/content/site";
+import { resumes, site } from "@/content/site";
 
 import { RoleMorph } from "./role-morph";
 
@@ -31,71 +31,101 @@ export function Hero() {
             I build reliable backends, applied AI tools, and clean web apps.
           </p>
 
-          <div className="hero-enter hero-delay-3 mt-6 flex flex-wrap items-center gap-2.5">
-            <a
-              href={site.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-            >
-              <FileText className="h-4 w-4" strokeWidth={1.75} />
-              <span>View Resume</span>
-            </a>
-
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-            >
-              <Mail className="h-3.5 w-3.5 text-[var(--color-text-secondary)]" strokeWidth={1.75} />
-              <span>Email</span>
-            </a>
-
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-            >
-              <span>GitHub</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-transform duration-180 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.75}
-              />
-            </a>
-
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-            >
-              <span>LinkedIn</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-transform duration-180 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={1.75}
-              />
-            </a>
-
-            <LinkPreview
-              imageSrc={site.blogPreview}
-              imageAlt="Skald by Dash blog preview"
-              domain={site.blogDomain}
-              side="bottom"
-              align="start"
-            >
+          <div className="hero-enter hero-delay-3 mt-6 flex flex-col gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <a
-                href={site.blog}
+                href={resumes[0].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              >
+                <FileText className="h-4 w-4" strokeWidth={1.75} />
+                <span>{resumes[0].label}</span>
+              </a>
+
+              <a
+                href={resumes[1].href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              >
+                <FileText
+                  className="h-4 w-4 text-[var(--color-text-secondary)]"
+                  strokeWidth={1.75}
+                />
+                <span>{resumes[1].label}</span>
+              </a>
+            </div>
+
+            <p className="max-w-[60ch] text-xs leading-[1.55] text-pretty text-[var(--color-text-muted)]">
+              <span className="font-medium text-[var(--color-text-secondary)]">Backend &amp; AI</span>{" "}
+              is for API, database, and LLM pipeline roles{" "}
+              <span className="text-[var(--color-text-muted)]">·</span>{" "}
+              <span className="font-medium text-[var(--color-text-secondary)]">
+                Full-Stack &amp; AI Automation
+              </span>{" "}
+              is for product, client-facing, and automation roles.
+            </p>
+
+            <div className="mt-2 flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              >
+                <Mail
+                  className="h-3.5 w-3.5 text-[var(--color-text-secondary)]"
+                  strokeWidth={1.75}
+                />
+                <span>Email</span>
+              </a>
+
+              <a
+                href={site.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
               >
-                <span>Blog</span>
+                <span>GitHub</span>
                 <ArrowUpRight
                   className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-transform duration-180 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   strokeWidth={1.75}
                 />
               </a>
-            </LinkPreview>
+
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-transform duration-180 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                />
+              </a>
+
+              <LinkPreview
+                imageSrc={site.blogPreview}
+                imageAlt="Skald by Dash blog preview"
+                domain={site.blogDomain}
+                side="bottom"
+                align="start"
+              >
+                <a
+                  href={site.blog}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-1 rounded-lg border border-[var(--color-border-strong)] bg-[var(--color-bg-surface)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-text-primary)] transition-[transform,border-color] duration-150 ease-[var(--ease-out)] hover:border-[var(--color-text-secondary)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+                >
+                  <span>Blog</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 text-[var(--color-text-muted)] transition-transform duration-180 ease-[var(--ease-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.75}
+                  />
+                </a>
+              </LinkPreview>
+            </div>
           </div>
         </div>
 

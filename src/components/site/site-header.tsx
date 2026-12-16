@@ -12,9 +12,11 @@ import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 
 import { Dock, DockItem, DockSeparator } from "@/components/motion/dock";
-import { nav, site } from "@/content/site";
+import { nav } from "@/content/site";
 import { SPRING_LAYOUT } from "@/lib/ease";
 import { cn } from "@/lib/utils";
+
+import { ResumeMenu } from "./resume-menu";
 
 const SECTION_IDS = [
   "top",
@@ -119,15 +121,15 @@ export function SiteHeader() {
             className="mx-0.5 h-4 w-px bg-[var(--color-border-strong)]/70"
           />
 
-          <a
-            href={site.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-medium text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
-          >
-            <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
-            <span>Resume</span>
-          </a>
+          <ResumeMenu side="bottom" align="end">
+            <button
+              type="button"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-medium text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            >
+              <FileText className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Resume</span>
+            </button>
+          </ResumeMenu>
         </div>
       </header>
 
@@ -149,14 +151,15 @@ export function SiteHeader() {
             </DockItem>
           ))}
           <DockSeparator />
-          <DockItem
-            href={site.resume}
-            external
-            aria-label="View Resume PDF"
-            className="bg-[var(--color-primary)] text-[#FAF8F4] hover:bg-[var(--color-primary-hover)]"
-          >
-            <FileText className="h-[18px] w-[18px]" strokeWidth={1.75} />
-          </DockItem>
+          <ResumeMenu side="top" align="center">
+            <button
+              type="button"
+              aria-label="Choose a resume"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--color-primary)] text-[#FAF8F4] transition-[transform,background-color] duration-150 ease-[var(--ease-out)] hover:bg-[var(--color-primary-hover)] active:scale-[0.94] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)]"
+            >
+              <FileText className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            </button>
+          </ResumeMenu>
         </Dock>
       </nav>
     </>

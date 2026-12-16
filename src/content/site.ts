@@ -3,6 +3,28 @@ export type TextPart = {
   highlight?: boolean;
 };
 
+export type Resume = {
+  id: string;
+  label: string;
+  description: string;
+  href: string;
+};
+
+export const resumes: Resume[] = [
+  {
+    id: "backend-ai",
+    label: "Backend & AI Resume",
+    description: "REST APIs, PostgreSQL, RAG/MCP services, evaluation pipelines, CI quality gates.",
+    href: "/resumes/Hardeep-Shetty-Backend-AI-Resume.pdf",
+  },
+  {
+    id: "fullstack-ai-automation",
+    label: "Full-Stack & AI Automation Resume",
+    description: "Live client sites, LLM integrations, backend services, and end-to-end delivery.",
+    href: "/resumes/Hardeep-Shetty-Full-Stack-AI-Automation-Resume.pdf",
+  },
+];
+
 export const site = {
   name: "Hardeep Dilip Shetty",
   shortName: "Hardeep Shetty",
@@ -11,7 +33,6 @@ export const site = {
   captionLocation: "Manipal, IN",
   timezone: "Asia/Kolkata",
   portrait: "/hardeep-portrait.jpg",
-  resume: "/HARDEEP_DILIP_SHETTY_Resume.pdf",
   email: "hardeep.d.shetty@gmail.com",
   github: "https://github.com/Dashetty",
   repos: "https://github.com/Dashetty?tab=repositories",
